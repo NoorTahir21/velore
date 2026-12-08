@@ -290,7 +290,7 @@ async function init() {
   let queue = Promise.resolve();
   function renderStill(view, overrides = {}) {
     const run = async () => {
-      const shot = STILLS[view];
+      const shot = typeof view === "string" ? STILLS[view] : view; // or a custom { pos, look, door, fov }
       await loadStudio();
       busy = true;
       // Apply material overrides, remembering the hero's values.

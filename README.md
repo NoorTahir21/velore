@@ -19,7 +19,7 @@ velore/
 │   ├── configurator.js   # "Make it yours" configurator: OPTIONS (paint, wheels, interior) and state
 │   └── navigation.js     # Adaptive header contrast, mobile drawer, placeholder route handling
 └── assets/
-    └── images/           # Studio automotive photography
+    └── images/           # VELORÉ imagery and 3D-car renders
 ```
 
 ## Build CSS (Optional — `css/styles.css` is pre-compiled)
@@ -50,22 +50,12 @@ const VELORE_CONTACT_CONFIG = {
 
 Navigation and Showroom links include `data-future-route` attributes pointing to planned Stage 2 pages (`showroom.html`, `vision.html`, `contact.html`). In Stage 1, clicking placeholder links displays a brief status notice and scrolls smoothly to the corresponding homepage section.
 
-## Photo sources
+## Image sources
 
-Files named `stock-*.jpg` in `assets/images/` are free photos from Pexels (Pexels license: free for commercial use, no attribution required). Badges are hidden by cropping where possible. Original pages:
-
-| File | Pexels photo |
-| --- | --- |
-| stock-hypercar-concept.jpg | https://www.pexels.com/photo/26614363/ |
-| stock-doors-open-black.jpg | https://www.pexels.com/photo/30210184/ |
-| stock-white-coupe-studio.jpg | https://www.pexels.com/photo/37519992/ |
-| stock-headlight-signature.jpg | https://www.pexels.com/photo/17753501/ |
-| stock-charging-port.jpg | https://www.pexels.com/photo/8349487/ |
-| stock-silver-surface.jpg | https://www.pexels.com/photo/30473988/ |
-| stock-dark-front.jpg | https://www.pexels.com/photo/27968215/ |
-| stock-dark-garage.jpg | https://www.pexels.com/photo/4157182/ |
-| stock-interior-black.jpg | https://www.pexels.com/photo/29593267/ |
-| stock-hood-topdown.jpg | https://www.pexels.com/photo/32726112/ |
+- `velore-gt-*.jpg`, `velore-one-card.jpg`, `velore-x.jpg`, `velore-s.jpg`, `velore-energy.jpg`, `velore-aero.jpg`, `velore-side.jpg`: studio renders of the hero 3D car, so every section shows the same vehicle. Made with `renderStill()` in `js/car3d.js`; camera angles and how to re-render are in `tools/render-shots.js` (run in the browser console). Re-render them all when the definitive VELORÉ GT model replaces the current one.
+- `velore-cockpit.jpg`, `velore-steering-yoke.jpg`: interior images (1376×768, no camera metadata; likely AI-generated). Their cabin does not match the 3D car; replace them with interior renders of the definitive model.
+- `hero-velore-gallery.jpg`, `hero-velore-profile.jpg`, `velore-gt.jpg`, `velore-one.jpg`: earlier, likely AI-generated images of other cars. No longer used by the page.
+- The Pexels stock photos used earlier were removed: several showed real cars from other manufacturers.
 
 ## Hero 3D car
 
@@ -75,7 +65,7 @@ The hero car is a real-time 3D model rendered with Three.js (`js/car3d.js`); the
 - **Model:** `assets/models/carconcept/` — "CarConcept" by Eric Chadwick (Darmstadt Graphics Group), based on a CC0 model by Unity Fan. License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (credit is in the footer; keep it). Source: https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept. Paint, interior and tyres are recoloured in code; its plate and steering-hub logos are hidden.
 - **Tuning:** door hinge and opening angle (`HINGE`, `DOOR_LIFT`, `DOOR_OUT`), framing (`frame()`), and the four dark "Detail points" camera angles (`SHOTS`) are at the top of `js/car3d.js`. Scroll timings are the `T` table in `js/hero.js`.
 - **Configurator:** `js/configurator.js` renders stills of the same 3D car through `renderStill()` in `js/car3d.js` (camera angles in `STILLS`). To add a paint, wheel or interior, add an entry to `OPTIONS`: display name, swatch colour, and the model materials to recolour. The model has one wheel design, so wheel options change finish (rims and calipers), not spokes. Its stills are lit by `assets/env/studio_small_09_1k.hdr` ("Studio Small 09", Poly Haven, CC0) and use a long lens; the hero keeps its own lighting.
-- **Fallback:** if WebGL or the model fails, the hero shows `assets/images/hero-velore-profile.jpg` instead.
+- **Fallback:** if WebGL or the model fails, the hero shows `assets/images/velore-gt-profile.jpg` instead.
 - **Size:** the model is about 11 MB. Compressing it (for example with gltf-transform + meshopt) would cut load time substantially.
 
 ## Fonts

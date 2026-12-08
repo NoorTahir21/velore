@@ -77,6 +77,16 @@
         const b = e.target.closest("[data-cfg-option]");
         if (b && state[group] !== b.dataset.cfgOption) set({ [group]: b.dataset.cfgOption });
       });
+      // Radio-group keyboard pattern: arrows move and select, one tab stop per group
+      box.addEventListener("keydown", (e) => {
+        const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        const ids = OPTIONS[group].map((o) => o.id);
+        const next = ids[(ids.indexOf(state[group]) + step + ids.length) % ids.length];
+        set({ [group]: next });
+        box.querySelector(`[data-cfg-option="${next}"]`).focus();
+      });
     });
 
     root.querySelector(".cfg-tabs").addEventListener("click", (e) => {
@@ -105,6 +115,7 @@
         root.querySelectorAll(`[data-cfg-group="${group}"] [data-cfg-option]`).forEach((b) => {
           const on = b.dataset.cfgOption === state[group];
           b.setAttribute("aria-checked", on);
+          b.tabIndex = on ? 0 : -1;
           b.classList.toggle("is-active", on);
         });
         root.querySelectorAll(`[data-cfg-name="${group}"]`).forEach((el) => (el.textContent = label(group)));
@@ -180,7 +191,7 @@
       failed = true;
       stage.classList.remove("is-busy", "is-empty");
       stage.classList.add("is-fallback");
-      imgs[front].src = "./assets/images/hero-velore-gallery.jpg";
+      imgs[front].src = "./assets/images/velore-gt-featured.jpg";
       imgs[front].alt = `${VEHICLE} in a pale gallery`;
       imgs[front].style.opacity = 1;
       imgs[front].style.visibility = "visible";

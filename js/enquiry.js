@@ -20,7 +20,7 @@
     gt: {
       name: "VELORÉ GT",
       category: "Electric Grand Tourer",
-      image: "./assets/images/velore-gt.jpg",
+      image: "./assets/images/velore-gt-card.jpg",
       description:
         "The flagship grand tourer: 850 hp from three silent motors, 0–100 km/h in 2.4 seconds and an estimated 650 km between charges.",
       specs: [
@@ -35,7 +35,7 @@
     one: {
       name: "VELORÉ ONE",
       category: "Electric Hypercar",
-      image: "./assets/images/velore-one.jpg",
+      image: "./assets/images/velore-one-card.jpg",
       description:
         "An exposed forged-carbon hypercar with four independent motors and active ground-effect aerodynamics, built in strictly limited numbers.",
       specs: [
@@ -50,9 +50,9 @@
     x: {
       name: "VELORÉ X",
       category: "Electric Concept",
-      image: "./assets/images/stock-hypercar-concept.jpg",
+      image: "./assets/images/velore-x.jpg",
       description:
-        "A rolling design study: open-wheel proportions, a light signature that wraps the body, and the next generation of VELORÉ battery architecture.",
+        "A design study on the GT platform: a blacked-out body, forged bronze wheels, and the next generation of VELORÉ battery architecture.",
       specs: [
         ["Status", "Design Concept"],
         ["Powertrain", "Quad-Motor AWD (Study)"],
@@ -65,7 +65,7 @@
     s: {
       name: "VELORÉ S",
       category: "Electric Sports Coupé",
-      image: "./assets/images/stock-doors-open-black.jpg",
+      image: "./assets/images/velore-s.jpg",
       description:
         "A compact two-seat coupé with doors that rise to the sky and a chassis tuned for the driver first.",
       specs: [

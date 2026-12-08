@@ -29,6 +29,22 @@
     selection-background-color: #C9B89D;
   }
 
+  html {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(217, 43, 43, 0.12);
+  }
+
+  /* Keyboard focus: one visible ring everywhere (mouse clicks do not show it) */
+  :focus-visible {
+    outline: 2px solid #d92b2b;
+    outline-offset: 3px;
+  }
+
+  /* Anchored sections clear the fixed header */
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
   ::selection {
     background-color: rgba(217, 43, 43, 0.18);
     color: #111114;
@@ -46,6 +62,10 @@
     line-height: 0.95;
   }
 
+  .font-display {
+    text-wrap: balance;
+  }
+
   #hero .font-display {
     text-transform: uppercase;
   }
@@ -54,6 +74,29 @@
   #hero .hero-title-2 {
     text-transform: none;
   }
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  padding: 0.7rem 1rem;
+  border-radius: 4px;
+  background: #111114;
+  color: #faf9f6;
+  font-size: 13px;
+  font-weight: 700;
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+#main-content:focus {
+  outline: none; /* focus target of the skip link only */
 }
 
 /* Lenis smooth scroll integration */
@@ -427,6 +470,7 @@ html.lenis body {
   margin-top: 2rem;
   aspect-ratio: 4 / 3;
   width: 100%;
+  height: auto;
   object-fit: cover;
 }
 
@@ -745,7 +789,7 @@ html.lenis body {
   /* soft highlight so the swatch reads as paint, not a flat dot */
   background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, 0.25)) !important;
   background-blend-mode: soft-light;
-  box-shadow: inset 0 0 0 1px rgba(17, 17, 20, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(17, 17, 20, 0.22); /* keeps Glacier White visible on the light panel */
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
