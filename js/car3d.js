@@ -3,6 +3,8 @@
  * Renders the concept car into #hero-car-canvas and exposes window.VELORE.car3d:
  *   update({ door, cam })  door 0..1 = closed..open, cam 0..1+ = side view..cabin push-in (>1 keeps drifting)
  *   detailShots            Promise<string[]> of 4 dark studio renders (object URLs) for the "Detail points" scene
+ *   renderStill(view, overrides)  Promise<string> PNG object URL of the "exterior" or "interior" view with
+ *                          material overrides ({ "Paint 1 Carmine": { color: 0x... } }); used by js/configurator.js
  * hero.js drives it through window.VELORE.heroState, so it works whether this loads before or after hero.js.
  *
  * Model: "CarConcept" by Eric Chadwick (Darmstadt Graphics Group), from a CC0 model by Unity Fan,
@@ -12,6 +14,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { Reflector } from "three/addons/objects/Reflector.js";
+import { RGBELoader } from "three/addons/loaders/RGBELoader.js";
 
 const MODEL_URL = "./assets/models/carconcept/CarConcept.gltf";
 const GROUND_Y = 0.108; // tyre contact height in model units
@@ -100,13 +103,15 @@ async function init() {
     o.castShadow = true;
     o.receiveShadow = true;
     const m = o.material;
-    if (m.name === "Paint 1 Carmine") restyle(m, { color: 0xd8c8b2, metalness: 0.45, roughness: 0.34, clearcoat: 0.9, clearcoatRoughness: 0.12 });
-    if (m.name === "Paint 2 Carmine") restyle(m, { color: 0x8c6a4e, metalness: 0.6, roughness: 0.38 });
-    if (m.name === "Interior 3 Carmine") restyle(m, { color: 0x6a4630, roughness: 0.55 });
-    if (m.name === "Brake") restyle(m, { color: 0x5c5c5c });
+    if (m.name === "Paint 1 Carmine") restyle(m, { color: 0xb3121b, metalness: 0.45, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.08 }); // gloss red
+    if (m.name === "Paint 2 Carmine") restyle(m, { color: 0x6a0a10, metalness: 0.6, roughness: 0.36 }); // deep red trim
+    if (m.name === "Interior 3 Carmine") restyle(m, { color: 0x8c141b, roughness: 0.55 }); // red leather
+    if (m.name === "Brake") restyle(m, { color: 0xc8141c }); // red calipers
     if (m.name === "Tireside") { m.map = null; restyle(m, { color: 0x141414 }); } // drop the green tyre-brand lettering
     if (m.name === "Signallight" && m.emissive) m.emissive.setHex(0x000000);
   });
+  const mats = {}; // by material name, for the configurator's still renders
+  car.traverse((o) => { if (o.isMesh) mats[o.material.name] = o.material; });
   // The sample model carries Khronos logos on the plate and steering hub; a VELORÉ car shows neither.
   ["License_Plate", "InteriorSteeringEmblem"].forEach((n) => { const o = car.getObjectByName(n); if (o) o.visible = false; });
   scene.add(car);
@@ -181,8 +186,9 @@ async function init() {
   let lastDoor = -1;
   let lastCam = -1;
   let shadowDoor = -1;
+  let busy = false; // a configurator still owns the renderer
   function render() {
-    if (!dirty) return;
+    if (!dirty || busy) return;
     dirty = false;
     pose(V.heroState);
     frame(V.heroState);
@@ -238,6 +244,101 @@ async function init() {
   const detailShots = Promise.resolve(urls);
   renderer.setAnimationLoop(render);
 
+  // ---- Configurator stills (js/configurator.js) ----
+  // Rendered into this same canvas at a fixed size, copied out, then the hero view is restored.
+  // Only called while the configurator is on screen, i.e. long after the pinned hero has scrolled away.
+  // Long lens for the exterior: a far camera and narrow field avoid the wide-angle "toy" distortion.
+  const STILLS = {
+    exterior: { pos: [9.1, 2.0, 10.75], look: [0, 0.55, 0.5], door: 0, fov: 11.5 }, // front three-quarter
+    interior: { pos: [2.4, 1.15, -0.6], look: [0, 0.65, 0.4], door: 1, fov: 36 },  // seats, from behind the open door
+  };
+  const STILL_W = 2400; // 1.5x the displayed size, downscaled by the browser for clean edges
+  const STILL_H = 1500;
+
+  // Photographic look for the stills only (the hero keeps its own lighting):
+  // a real studio HDRI for reflections, smooth clearcoat paint instead of the model's grainy flake normal.
+  // HDRI: "Studio Small 09" by Poly Haven, CC0 (assets/env).
+  let studioEnv = null;
+  async function loadStudio() {
+    if (studioEnv) return studioEnv;
+    try {
+      const hdr = await new RGBELoader().loadAsync("./assets/env/studio_small_09_1k.hdr");
+      studioEnv = pmrem.fromEquirectangular(hdr).texture;
+      hdr.dispose();
+    } catch (err) {
+      console.warn("VELORÉ: studio HDRI failed to load; configurator uses the hero lighting.", err);
+      studioEnv = scene.environment;
+    }
+    return studioEnv;
+  }
+  function studio(on, saved) {
+    if (on) {
+      saved.push(["env", scene.environment, scene.environmentIntensity, key.intensity, fill.intensity, renderer.toneMappingExposure]);
+      scene.environment = studioEnv;
+      scene.environmentIntensity = 0.9;
+      key.intensity = 1.5;
+      fill.intensity = 0.25;
+      renderer.toneMappingExposure = 1.0;
+      ["Paint 1 Carmine", "Paint 2 Carmine"].forEach((n) => {
+        const m = mats[n];
+        if (!m) return;
+        saved.push([m, "normalScale", m.normalScale.clone()]);
+        m.normalScale.setScalar(0.03);
+      });
+    }
+  }
+  let queue = Promise.resolve();
+  function renderStill(view, overrides = {}) {
+    const run = async () => {
+      const shot = STILLS[view];
+      await loadStudio();
+      busy = true;
+      // Apply material overrides, remembering the hero's values.
+      const saved = [];
+      studio(true, saved);
+      Object.entries(overrides).forEach(([name, props]) => {
+        const m = mats[name];
+        if (!m) return;
+        Object.entries(props).forEach(([k, v]) => {
+          if (k === "color") { saved.push([m, k, m.color.getHex()]); m.color.setHex(v); }
+          else if (k in m) { saved.push([m, k, m[k]]); m[k] = v; }
+        });
+      });
+      try {
+        renderer.setPixelRatio(1);
+        renderer.setSize(STILL_W, STILL_H, false);
+        pose({ door: shot.door });
+        renderer.shadowMap.needsUpdate = true;
+        shadowDoor = -1;
+        camera.aspect = 1.6;
+        camera.fov = shot.fov;
+        camera.position.set(...shot.pos);
+        camera.lookAt(...shot.look);
+        camera.updateProjectionMatrix();
+        renderer.render(scene, camera);
+        const blob = await new Promise((r) => canvas.toBlob(r, "image/png"));
+        return URL.createObjectURL(blob);
+      } finally {
+        saved.reverse().forEach(([m, k, v, ...rest]) => {
+          if (m === "env") {
+            scene.environment = k;
+            scene.environmentIntensity = v;
+            [key.intensity, fill.intensity, renderer.toneMappingExposure] = rest;
+          } else if (k === "color") m.color.setHex(v);
+          else if (v && v.isVector2) m[k].copy(v);
+          else m[k] = v;
+        });
+        camera.fov = 20;
+        resize();
+        busy = false;
+        dirty = true; // redraw the hero frame
+      }
+    };
+    const p = queue.then(run, run);
+    queue = p.catch(() => {});
+    return p;
+  }
+
   V.car3d = {
     update(state) {
       if (state) Object.assign(V.heroState, state);
@@ -250,6 +351,7 @@ async function init() {
       }
     },
     detailShots,
+    renderStill,
   };
   canvas.classList.add("is-ready");
   document.dispatchEvent(new CustomEvent("velore:car-ready"));

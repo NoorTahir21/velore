@@ -13,6 +13,10 @@ module.exports = {
         silver: "#9E9EA8",
         champagne: "#C9B89D",
         "electric-red": "#D92B2B",
+        // Light theme (sections after the hero)
+        paper: "#FAF9F6",
+        mist: "#F0EDE8",
+        slate: "#5E5E68",
       },
       fontFamily: {
         display: ['"Orbitron"', '"Space Mono"', "sans-serif"],

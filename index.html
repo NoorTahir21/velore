@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="bg-obsidian text-warm-white">
+<html lang="en" class="bg-paper text-ink">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -31,6 +31,7 @@
   <script defer src="./js/animations.js"></script>
   <script defer src="./js/hero.js"></script>
   <script defer src="./js/sections.js"></script>
+  <script defer src="./js/configurator.js"></script>
   <!-- Three.js for the 3D hero car (js/car3d.js is an ES module, so the page must be served over http) -->
   <script type="importmap">
     {
@@ -43,11 +44,11 @@
   <script type="module" src="./js/car3d.js"></script>
   <script defer src="./js/main.js"></script>
 </head>
-<body class="velore-grain bg-obsidian text-warm-white font-sans antialiased selection:bg-champagne/30">
+<body class="velore-grain bg-paper text-ink font-sans antialiased selection:bg-champagne/30">
 
   <!-- =========================================================
        NAVIGATION HEADER (Matches Space Reference Placement)
-       Adaptive color: dark ink on hero gallery wall, frosted obsidian below hero
+       Adaptive color: dark ink on hero gallery wall, frosted paper below hero
        NOTE: Future multi-page routes (showroom.html, vision.html, contact.html)
        are documented via data-future-route attributes and smooth-scroll for Stage 1.
        ========================================================= -->
@@ -126,7 +127,7 @@
   <div
     id="mobile-nav"
     aria-hidden="true"
-    class="fixed inset-0 z-50 hidden flex-col justify-between bg-obsidian/98 px-6 py-8 text-warm-white backdrop-blur-xl"
+    class="fixed inset-0 z-50 hidden flex-col justify-between bg-paper/98 px-6 py-8 text-ink backdrop-blur-xl"
   >
     <div class="flex items-center justify-between">
       <span class="inline-flex items-baseline gap-0.5 font-display text-[19px]">
@@ -136,7 +137,7 @@
         id="mobile-menu-close"
         type="button"
         aria-label="Close navigation menu"
-        class="inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-white/15 text-warm-white"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-ink/15 text-ink"
       >
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="1.5" />
@@ -145,41 +146,41 @@
     </div>
 
     <nav aria-label="Mobile Navigation" class="flex flex-col gap-5">
-      <a href="#hero" class="mobile-nav-link font-display text-4xl text-warm-white">
+      <a href="#hero" class="mobile-nav-link font-display text-4xl text-ink">
         Home
       </a>
       <a
         href="#showroom-preview"
         data-future-route="showroom.html"
-        class="mobile-nav-link font-display text-4xl text-warm-white/85"
+        class="mobile-nav-link font-display text-4xl text-ink/85"
       >
         Showroom
       </a>
       <a
         href="#brand-vision"
         data-future-route="vision.html"
-        class="mobile-nav-link font-display text-4xl text-warm-white/85"
+        class="mobile-nav-link font-display text-4xl text-ink/85"
       >
         Our Vision
       </a>
       <a
         href="#final-cta"
         data-future-route="contact.html"
-        class="mobile-nav-link font-display text-4xl text-warm-white/85"
+        class="mobile-nav-link font-display text-4xl text-ink/85"
       >
         Contact
       </a>
     </nav>
 
-    <div class="space-y-4 border-t border-white/10 pt-6">
+    <div class="space-y-4 border-t border-ink/10 pt-6">
       <button
         type="button"
         data-open-enquiry="VELORÉ GT"
-        class="w-full rounded-[4px] bg-warm-white px-6 py-3.5 text-[13px] font-medium text-[#111114]"
+        class="w-full rounded-[4px] bg-ink px-6 py-3.5 text-[13px] font-medium text-paper"
       >
         Pre-book Your VELORÉ
       </button>
-      <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-silver">
+      <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-slate">
         The Art of Electric Performance — Private Atelier
       </p>
     </div>
@@ -295,34 +296,34 @@
 
     <!-- =========================================================
          SECTION 1: BRAND INTRODUCTION
-         Picks up from the hero's dark "Detail points" scene. Headline rises through word masks.
+         Light section after the hero. Headline rises through word masks.
          Animations: js/sections.js (data-anim, data-parallax)
          ========================================================= -->
-    <section id="brand-intro" class="relative flex min-h-[70svh] items-center overflow-hidden bg-obsidian py-28 md:py-36">
+    <section id="brand-intro" class="relative flex min-h-[70svh] items-center overflow-hidden bg-paper py-28 md:py-36">
       <div class="pointer-events-none absolute inset-0" aria-hidden="true">
         <img
-          src="./assets/images/stock-headlight-signature.jpg"
+          src="./assets/images/stock-silver-surface.jpg"
           alt=""
           class="absolute left-0 top-[-10%] h-[120%] w-full object-cover object-[70%_50%] opacity-35"
           data-parallax="10"
           loading="lazy"
         />
-        <div class="absolute inset-0 bg-gradient-to-b from-[#0b0a09] via-obsidian/70 to-obsidian"></div>
-        <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/60 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-paper via-paper/70 to-paper"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-paper via-paper/60 to-transparent"></div>
       </div>
 
       <div class="relative mx-auto w-full max-w-[1600px] px-6 md:px-12 lg:px-14">
         <p class="section-label" data-anim="fade">
           <span class="section-label-dot" aria-hidden="true"></span>01 / The Marque
         </p>
-        <h2 class="mt-8 max-w-[14ch] font-display text-[clamp(2.2rem,5vw,4.75rem)] leading-[0.92] text-warm-white" data-anim="words">
+        <h2 class="mt-8 max-w-[14ch] font-display text-[clamp(1.8rem,3.6vw,3.5rem)] leading-[0.92] text-ink" data-anim="words">
           Built to move you.
         </h2>
         <div class="mt-12 grid gap-8 md:mt-16 md:grid-cols-12">
-          <p class="text-[16px] leading-[1.7] text-silver md:col-span-5 md:text-[17px]" data-anim="fade">
+          <p class="text-[16px] leading-[1.7] text-slate md:col-span-5 md:text-[17px]" data-anim="fade">
             Electric performance. Precision engineering. A new definition of automotive luxury.
           </p>
-          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-champagne md:col-span-4 md:col-start-9 md:self-end md:text-right" data-anim="fade">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-electric-red md:col-span-4 md:col-start-9 md:self-end md:text-right" data-anim="fade">
             Beyond the limits of electric.
           </p>
         </div>
@@ -333,23 +334,23 @@
          SECTION 2: FEATURED VEHICLE — VELORÉ GT
          Image opens from a narrow slit (clip-path), specifications count up one after another.
          ========================================================= -->
-    <section id="featured-vehicle" class="relative bg-graphite py-24 md:py-36">
+    <section id="featured-vehicle" class="relative bg-mist py-24 md:py-36">
       <div class="mx-auto max-w-[1600px] px-6 md:px-12 lg:px-14">
         <div class="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div>
             <p class="section-label" data-anim="fade">
               <span class="section-label-dot" aria-hidden="true"></span>02 / The Flagship
             </p>
-            <h2 class="mt-6 font-display text-[clamp(2.2rem,5vw,4.75rem)] leading-[0.9] text-warm-white lg:whitespace-nowrap" data-anim="words">
+            <h2 class="mt-6 font-display text-[clamp(1.8rem,3.6vw,3.5rem)] leading-[0.9] text-ink lg:whitespace-nowrap" data-anim="words">
               VELORÉ GT
             </h2>
           </div>
-          <p class="max-w-[420px] text-[15px] leading-[1.75] text-silver lg:pb-4" data-anim="fade">
+          <p class="max-w-[420px] text-[15px] leading-[1.75] text-slate lg:pb-4" data-anim="fade">
             A grand tourer drawn as one continuous line. Three motors, one silent surge, and a cabin built for crossing continents without raising your voice.
           </p>
         </div>
 
-        <div class="relative mt-12 aspect-[4/3] w-full overflow-hidden bg-obsidian md:mt-16 md:aspect-[21/9]" data-anim="clip">
+        <div class="relative mt-12 aspect-[4/3] w-full overflow-hidden bg-paper md:mt-16 md:aspect-[21/9]" data-anim="clip">
           <img
             src="./assets/images/hero-velore-gallery.jpg"
             alt="VELORÉ GT concept in profile, lit in a pale gallery"
@@ -357,35 +358,35 @@
             data-parallax="6"
             loading="lazy"
           />
-          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-graphite/80 via-transparent to-transparent"></div>
-          <p class="absolute bottom-5 left-5 font-mono text-[10.5px] uppercase tracking-[0.2em] text-warm-white/85 md:bottom-7 md:left-7">
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-mist/80 via-transparent to-transparent"></div>
+          <p class="absolute bottom-5 left-5 font-mono text-[10.5px] uppercase tracking-[0.2em] text-ink/85 md:bottom-7 md:left-7">
             Concept Series I
           </p>
         </div>
 
-        <dl class="mt-12 grid grid-cols-1 border-t border-white/10 sm:grid-cols-3 md:mt-16" data-anim="stagger">
-          <div class="border-b border-white/10 py-7 sm:border-b-0 sm:border-r sm:pr-8">
-            <dt class="font-mono text-[11px] uppercase tracking-[0.18em] text-silver">0–100 km/h</dt>
-            <dd class="mt-3 font-display text-[clamp(2.6rem,4.6vw,4.4rem)] leading-none text-warm-white">
-              <span data-count="2.4" data-decimals="1">2.4</span><span class="ml-2 text-[0.4em] text-champagne">s</span>
+        <dl class="mt-12 grid grid-cols-1 border-t border-ink/10 sm:grid-cols-3 md:mt-16" data-anim="stagger">
+          <div class="border-b border-ink/10 py-7 sm:border-b-0 sm:border-r sm:pr-8">
+            <dt class="font-mono text-[11px] uppercase tracking-[0.18em] text-slate">0–100 km/h</dt>
+            <dd class="mt-3 font-display text-[clamp(2.6rem,4.6vw,4.4rem)] leading-none text-ink">
+              <span data-count="2.4" data-decimals="1">2.4</span><span class="ml-2 text-[0.4em] text-electric-red">s</span>
             </dd>
           </div>
-          <div class="border-b border-white/10 py-7 sm:border-b-0 sm:border-r sm:px-8">
-            <dt class="font-mono text-[11px] uppercase tracking-[0.18em] text-silver">Estimated range</dt>
-            <dd class="mt-3 font-display text-[clamp(2.6rem,4.6vw,4.4rem)] leading-none text-warm-white">
-              <span data-count="650">650</span><span class="ml-2 text-[0.4em] text-champagne">km</span>
+          <div class="border-b border-ink/10 py-7 sm:border-b-0 sm:border-r sm:px-8">
+            <dt class="font-mono text-[11px] uppercase tracking-[0.18em] text-slate">Estimated range</dt>
+            <dd class="mt-3 font-display text-[clamp(2.6rem,4.6vw,4.4rem)] leading-none text-ink">
+              <span data-count="650">650</span><span class="ml-2 text-[0.4em] text-electric-red">km</span>
             </dd>
           </div>
           <div class="py-7 sm:pl-8">
-            <dt class="font-mono text-[11px] uppercase tracking-[0.18em] text-silver">Maximum power</dt>
-            <dd class="mt-3 font-display text-[clamp(2.6rem,4.6vw,4.4rem)] leading-none text-warm-white">
-              <span data-count="850">850</span><span class="ml-2 text-[0.4em] text-champagne">hp</span>
+            <dt class="font-mono text-[11px] uppercase tracking-[0.18em] text-slate">Maximum power</dt>
+            <dd class="mt-3 font-display text-[clamp(2.6rem,4.6vw,4.4rem)] leading-none text-ink">
+              <span data-count="850">850</span><span class="ml-2 text-[0.4em] text-electric-red">hp</span>
             </dd>
           </div>
         </dl>
 
         <div class="mt-8 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between" data-anim="fade">
-          <p class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-silver/70">
+          <p class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-slate/70">
             Fictional concept specifications. Not production vehicle data.
           </p>
           <div class="flex flex-wrap gap-3">
@@ -400,24 +401,24 @@
          SECTION 3: PERFORMANCE & ENGINEERING
          Editorial metric rows: a rule draws across, then the figure counts up.
          ========================================================= -->
-    <section id="performance-engineering" class="relative overflow-hidden bg-obsidian py-24 md:py-36">
+    <section id="performance-engineering" class="relative overflow-hidden bg-paper py-24 md:py-36">
       <div class="pointer-events-none absolute inset-y-0 right-0 w-full md:w-[62%]" aria-hidden="true">
         <img
-          src="./assets/images/stock-dark-front.jpg"
+          src="./assets/images/hero-velore-profile.jpg"
           alt=""
           class="absolute left-0 top-[-10%] h-[120%] w-full object-cover object-[35%_50%] opacity-60"
           data-parallax="12"
           loading="lazy"
         />
-        <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/75 to-obsidian/20"></div>
-        <div class="absolute inset-0 bg-gradient-to-b from-obsidian via-transparent to-obsidian"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-paper via-paper/75 to-paper/20"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-paper via-transparent to-paper"></div>
       </div>
 
       <div class="relative mx-auto max-w-[1600px] px-6 md:px-12 lg:px-14">
         <p class="section-label" data-anim="fade">
           <span class="section-label-dot" aria-hidden="true"></span>03 / Performance
         </p>
-        <h2 class="mt-6 max-w-[12ch] font-display text-[clamp(2.2rem,5vw,4.75rem)] leading-[0.92] text-warm-white" data-anim="words">
+        <h2 class="mt-6 max-w-[12ch] font-display text-[clamp(1.8rem,3.6vw,3.5rem)] leading-[0.92] text-ink" data-anim="words">
           Engineered to exceed.
         </h2>
 
@@ -447,7 +448,7 @@
             <p class="metric-label">Top speed, electronically limited</p>
           </li>
         </ol>
-        <p class="mt-10 font-mono text-[10.5px] uppercase tracking-[0.16em] text-silver/60" data-anim="fade">
+        <p class="mt-10 font-mono text-[10.5px] uppercase tracking-[0.16em] text-slate/60" data-anim="fade">
           Concept figures for a fictional vehicle.
         </p>
       </div>
@@ -458,7 +459,7 @@
          Desktop: pinned; the frame opens from an inset window to full bleed while three lines
          appear at set points. Mobile: no pin, a simple reveal.
          ========================================================= -->
-    <section id="cinematic-showcase" class="relative h-[100svh] min-h-[560px] overflow-hidden bg-[#050506]">
+    <section id="cinematic-showcase" class="relative h-[100svh] min-h-[560px] overflow-hidden bg-paper">
       <div class="showcase-frame absolute inset-0 overflow-hidden">
         <img
           src="./assets/images/hero-velore-profile.jpg"
@@ -466,7 +467,7 @@
           class="showcase-img absolute inset-0 h-full w-full object-cover object-[50%_55%]"
           loading="lazy"
         />
-        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-black/40"></div>
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-paper via-paper/10 to-paper/50"></div>
       </div>
 
       <div class="relative mx-auto flex h-full max-w-[1600px] flex-col justify-between px-6 pb-12 pt-28 md:px-12 md:pb-16 lg:px-14">
@@ -474,11 +475,11 @@
           <span class="section-label-dot" aria-hidden="true"></span>04 / In Motion
         </p>
         <div>
-          <h2 class="max-w-[16ch] font-display text-[clamp(2rem,4.4vw,4.25rem)] leading-[0.95] text-warm-white">
+          <h2 class="max-w-[16ch] font-display text-[clamp(1.7rem,3.4vw,3.25rem)] leading-[0.95] text-ink">
             <span class="showcase-line block">One line.</span>
-            <span class="showcase-line block text-warm-white/60">Drawn in silence.</span>
+            <span class="showcase-line block text-ink/60">Drawn in silence.</span>
           </h2>
-          <p class="showcase-line mt-8 max-w-[420px] text-[15px] leading-[1.7] text-warm-white/75">
+          <p class="showcase-line mt-8 max-w-[420px] text-[15px] leading-[1.7] text-ink/75">
             Every surface of the GT was shaped in the wind tunnel and finished by hand. Nothing added, nothing that does not move air.
           </p>
         </div>
@@ -490,12 +491,12 @@
          Desktop: the image frame sticks while the three concepts scroll past; the active one
          swaps the image and fills its indicator. Mobile: each concept carries its own image.
          ========================================================= -->
-    <section id="electric-innovation" class="relative bg-graphite py-24 md:py-36">
+    <section id="electric-innovation" class="relative bg-mist py-24 md:py-36">
       <div class="mx-auto max-w-[1600px] px-6 md:px-12 lg:px-14">
         <p class="section-label" data-anim="fade">
           <span class="section-label-dot" aria-hidden="true"></span>05 / Innovation
         </p>
-        <h2 class="mt-6 max-w-[14ch] font-display text-[clamp(2.2rem,5vw,4.75rem)] leading-[0.92] text-warm-white" data-anim="words">
+        <h2 class="mt-6 max-w-[14ch] font-display text-[clamp(1.8rem,3.6vw,3.5rem)] leading-[0.92] text-ink" data-anim="words">
           The future, refined.
         </h2>
 
@@ -507,8 +508,8 @@
                 <span class="innov-tag">Intelligence</span>
                 <span class="innov-bar" aria-hidden="true"><span></span></span>
               </div>
-              <h3 class="mt-6 font-display text-[clamp(1.6rem,2.6vw,2.4rem)] leading-[1.05] text-warm-white">Intelligent electric performance</h3>
-              <p class="mt-5 max-w-[440px] text-[15px] leading-[1.75] text-silver">
+              <h3 class="mt-6 font-display text-[clamp(1.6rem,2.6vw,2.4rem)] leading-[1.05] text-ink">Intelligent electric performance</h3>
+              <p class="mt-5 max-w-[440px] text-[15px] leading-[1.75] text-slate">
                 Software reads the road a thousand times a second and splits torque between three motors before you feel the grip change.
               </p>
               <img src="./assets/images/velore-cockpit.jpg" alt="VELORÉ cockpit with yoke and wraparound display" class="innov-inline" loading="lazy" />
@@ -519,8 +520,8 @@
                 <span class="innov-tag">Energy</span>
                 <span class="innov-bar" aria-hidden="true"><span></span></span>
               </div>
-              <h3 class="mt-6 font-display text-[clamp(1.6rem,2.6vw,2.4rem)] leading-[1.05] text-warm-white">Advanced battery architecture</h3>
-              <p class="mt-5 max-w-[440px] text-[15px] leading-[1.75] text-silver">
+              <h3 class="mt-6 font-display text-[clamp(1.6rem,2.6vw,2.4rem)] leading-[1.05] text-ink">Advanced battery architecture</h3>
+              <p class="mt-5 max-w-[440px] text-[15px] leading-[1.75] text-slate">
                 A 900V structural pack forms part of the chassis: lower, stiffer, and back to 80% in the time it takes to order a coffee.
               </p>
               <img src="./assets/images/stock-charging-port.jpg" alt="Charging connector seated in a VELORÉ charge port" class="innov-inline" loading="lazy" />
@@ -531,8 +532,8 @@
                 <span class="innov-tag">Aerodynamics</span>
                 <span class="innov-bar" aria-hidden="true"><span></span></span>
               </div>
-              <h3 class="mt-6 font-display text-[clamp(1.6rem,2.6vw,2.4rem)] leading-[1.05] text-warm-white">Precision aerodynamic design</h3>
-              <p class="mt-5 max-w-[440px] text-[15px] leading-[1.75] text-silver">
+              <h3 class="mt-6 font-display text-[clamp(1.6rem,2.6vw,2.4rem)] leading-[1.05] text-ink">Precision aerodynamic design</h3>
+              <p class="mt-5 max-w-[440px] text-[15px] leading-[1.75] text-slate">
                 Air is guided over, under and through the body, so the car stays planted at speed without a fixed wing.
               </p>
               <img src="./assets/images/stock-silver-surface.jpg" alt="Sculpted silver bodywork and air intake" class="innov-inline" loading="lazy" />
@@ -544,7 +545,7 @@
               <img src="./assets/images/velore-cockpit.jpg" alt="" class="innov-img is-active" loading="lazy" />
               <img src="./assets/images/stock-charging-port.jpg" alt="" class="innov-img" loading="lazy" />
               <img src="./assets/images/stock-silver-surface.jpg" alt="" class="innov-img" loading="lazy" />
-              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-graphite/60 via-transparent to-transparent"></div>
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-mist/60 via-transparent to-transparent"></div>
               <p class="innov-readout" aria-hidden="true"><span class="innov-readout-num">01</span> / 03</p>
             </div>
           </div>
@@ -557,18 +558,18 @@
          Four models. Image eases in on hover; the arrow link slides.
          Explore links are placeholders until the vehicle pages exist.
          ========================================================= -->
-    <section id="showroom-preview" class="relative bg-obsidian py-24 md:py-36">
+    <section id="showroom-preview" class="relative bg-paper py-24 md:py-36">
       <div class="mx-auto max-w-[1600px] px-6 md:px-12 lg:px-14">
         <div class="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
             <p class="section-label" data-anim="fade">
               <span class="section-label-dot" aria-hidden="true"></span>06 / Showroom
             </p>
-            <h2 class="mt-6 font-display text-[clamp(2.2rem,5vw,4.75rem)] leading-[0.92] text-warm-white" data-anim="words">
+            <h2 class="mt-6 font-display text-[clamp(1.8rem,3.6vw,3.5rem)] leading-[0.92] text-ink" data-anim="words">
               The collection
             </h2>
           </div>
-          <p class="max-w-[360px] text-[15px] leading-[1.75] text-silver md:pb-3" data-anim="fade">
+          <p class="max-w-[360px] text-[15px] leading-[1.75] text-slate md:pb-3" data-anim="fade">
             Four expressions of one idea. Each built to order, each allocated by hand.
           </p>
         </div>
@@ -638,31 +639,104 @@
     </section>
 
     <!-- =========================================================
-         SECTION 7: BRAND VISION
+         SECTION 7: CONFIGURATOR
+         Live stills of the hero's 3D car (js/car3d.js renderStill), driven by js/configurator.js.
+         Options are generated from the OPTIONS object in that file; the markup here is the frame.
+         Exterior and Wheels tabs show the exterior view, the Interior tab the cabin view.
+         ========================================================= -->
+    <section id="configurator" class="relative bg-mist py-24 md:py-36">
+      <div class="mx-auto max-w-[1600px] px-6 md:px-12 lg:px-14">
+        <div class="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+          <div>
+            <p class="section-label" data-anim="fade">
+              <span class="section-label-dot" aria-hidden="true"></span>07 / Configure
+            </p>
+            <h2 class="mt-6 font-display text-[clamp(1.8rem,3.6vw,3.5rem)] leading-[0.92] text-ink" data-anim="words">
+              Make it yours.
+            </h2>
+          </div>
+          <p class="max-w-[360px] text-[15px] leading-[1.75] text-slate md:pb-3" data-anim="fade">
+            Every detail reflects your vision. Configure your VELORÉ.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-10 md:mt-16 lg:grid-cols-12 lg:gap-14">
+          <!-- Stage -->
+          <div class="lg:col-span-8" data-anim="fade">
+            <div class="cfg-stage hero-studio" aria-live="polite">
+              <img class="cfg-img" alt="" />
+              <img class="cfg-img" alt="" />
+              <div class="cfg-loader" aria-hidden="true"><span></span></div>
+              <p class="cfg-view"><span class="cfg-view-label">Exterior</span> · <span class="cfg-view-name"></span></p>
+            </div>
+            <p class="cfg-note mt-4 font-mono text-[10.5px] uppercase tracking-[0.16em] text-slate/70">
+              Live 3D render of a fictional concept vehicle.
+            </p>
+          </div>
+
+          <!-- Controls -->
+          <div class="lg:col-span-4" data-anim="fade">
+            <p class="model-kicker">Electric Grand Tourer</p>
+            <h3 class="model-name mt-2">VELORÉ GT</h3>
+            <p class="model-line mt-3 leading-[1.7]">Three motors, one silent surge, and a cabin built for crossing continents.</p>
+
+            <div class="cfg-tabs mt-10" role="tablist" aria-label="Configuration category">
+              <button type="button" role="tab" id="cfg-tab-paint" aria-controls="cfg-pane-paint" aria-selected="true" data-cfg-tab="paint">Exterior</button>
+              <button type="button" role="tab" id="cfg-tab-wheels" aria-controls="cfg-pane-wheels" aria-selected="false" tabindex="-1" data-cfg-tab="wheels">Wheels</button>
+              <button type="button" role="tab" id="cfg-tab-interior" aria-controls="cfg-pane-interior" aria-selected="false" tabindex="-1" data-cfg-tab="interior">Interior</button>
+            </div>
+
+            <div class="cfg-pane" role="tabpanel" id="cfg-pane-paint" aria-labelledby="cfg-tab-paint">
+              <p class="cfg-choice"><span>Paint</span><strong data-cfg-name="paint"></strong></p>
+              <div class="cfg-swatches" role="radiogroup" aria-label="Exterior paint" data-cfg-group="paint"></div>
+            </div>
+            <div class="cfg-pane" role="tabpanel" id="cfg-pane-wheels" aria-labelledby="cfg-tab-wheels" hidden>
+              <p class="cfg-choice"><span>Wheels</span><strong data-cfg-name="wheels"></strong></p>
+              <div class="cfg-rows" role="radiogroup" aria-label="Wheel design" data-cfg-group="wheels"></div>
+            </div>
+            <div class="cfg-pane" role="tabpanel" id="cfg-pane-interior" aria-labelledby="cfg-tab-interior" hidden>
+              <p class="cfg-choice"><span>Interior</span><strong data-cfg-name="interior"></strong></p>
+              <div class="cfg-swatches" role="radiogroup" aria-label="Interior finish" data-cfg-group="interior"></div>
+            </div>
+
+            <dl class="cfg-summary mt-10">
+              <div><dt>Vehicle</dt><dd>VELORÉ GT</dd></div>
+              <div><dt>Exterior</dt><dd data-cfg-name="paint"></dd></div>
+              <div><dt>Wheels</dt><dd data-cfg-name="wheels"></dd></div>
+              <div><dt>Interior</dt><dd data-cfg-name="interior"></dd></div>
+            </dl>
+            <button type="button" id="cfg-enquire" class="btn-solid mt-8 w-full">Enquire about this configuration <span aria-hidden="true">&rarr;</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 8: BRAND VISION
          Full-bleed image drifting behind the copy; headline in word masks.
          ========================================================= -->
-    <section id="brand-vision" class="relative flex min-h-[100svh] items-end overflow-hidden bg-obsidian py-24 md:py-32">
+    <section id="brand-vision" class="relative flex min-h-[100svh] items-end overflow-hidden bg-paper py-24 md:py-32">
       <div class="pointer-events-none absolute inset-0" aria-hidden="true">
         <img
-          src="./assets/images/velore-steering-yoke.jpg"
+          src="./assets/images/velore-cockpit.jpg"
           alt=""
           class="absolute left-0 top-[-10%] h-[120%] w-full object-cover object-center"
           data-parallax="8"
           loading="lazy"
         />
-        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/70 to-obsidian/30"></div>
-        <div class="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-obsidian to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-paper via-paper/70 to-paper/30"></div>
+        <div class="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-paper to-transparent"></div>
       </div>
 
       <div class="relative mx-auto w-full max-w-[1600px] px-6 md:px-12 lg:px-14">
         <p class="section-label" data-anim="fade">
-          <span class="section-label-dot" aria-hidden="true"></span>07 / Vision
+          <span class="section-label-dot" aria-hidden="true"></span>08 / Vision
         </p>
-        <h2 class="mt-6 max-w-[12ch] font-display text-[clamp(2.2rem,5vw,4.75rem)] leading-[0.92] text-warm-white" data-anim="words">
+        <h2 class="mt-6 max-w-[12ch] font-display text-[clamp(1.8rem,3.6vw,3.5rem)] leading-[0.92] text-ink" data-anim="words">
           Beyond the machine.
         </h2>
         <div class="mt-12 grid gap-8 md:grid-cols-12">
-          <p class="text-[16px] leading-[1.75] text-warm-white/80 md:col-span-6 md:text-[17px]" data-anim="fade">
+          <p class="text-[16px] leading-[1.75] text-ink/80 md:col-span-6 md:text-[17px]" data-anim="fade">
             We build cars for the hours that stay with you: the empty road at dawn, the quiet after a long drive. Electric is not the point. Feeling something is.
           </p>
           <div class="md:col-span-4 md:col-start-9 md:self-end" data-anim="fade">
@@ -673,26 +747,26 @@
     </section>
 
     <!-- =========================================================
-         SECTION 8: FINAL CALL TO ACTION
+         SECTION 9: FINAL CALL TO ACTION
          Fades down into the footer.
          ========================================================= -->
-    <section id="final-cta" class="relative overflow-hidden bg-obsidian pb-28 pt-28 md:pb-40 md:pt-40">
+    <section id="final-cta" class="relative overflow-hidden bg-paper pb-28 pt-28 md:pb-40 md:pt-40">
       <div class="pointer-events-none absolute inset-0" aria-hidden="true">
         <img
-          src="./assets/images/stock-interior-black.jpg"
+          src="./assets/images/hero-velore-gallery.jpg"
           alt=""
           class="absolute left-0 top-[-10%] h-[120%] w-full object-cover object-center opacity-25"
           data-parallax="8"
           loading="lazy"
         />
-        <div class="absolute inset-0 bg-gradient-to-b from-obsidian via-obsidian/60 to-obsidian"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-paper via-paper/60 to-paper"></div>
       </div>
 
       <div class="relative mx-auto max-w-[1600px] px-6 text-center md:px-12 lg:px-14">
         <p class="section-label justify-center" data-anim="fade">
-          <span class="section-label-dot" aria-hidden="true"></span>08 / Begin
+          <span class="section-label-dot" aria-hidden="true"></span>09 / Begin
         </p>
-        <h2 class="mx-auto mt-8 max-w-[16ch] text-balance font-display text-[clamp(2.2rem,5vw,4.75rem)] leading-[0.92] text-warm-white" data-anim="words">
+        <h2 class="mx-auto mt-8 max-w-[16ch] text-balance font-display text-[clamp(1.8rem,3.6vw,3.5rem)] leading-[0.92] text-ink" data-anim="words">
           Your next era starts here.
         </h2>
         <div class="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row" data-anim="fade">
@@ -709,59 +783,59 @@
   <!-- =========================================================
        FOOTER
        ========================================================= -->
-  <footer id="site-footer" class="border-t border-white/10 bg-obsidian py-16 text-silver">
+  <footer id="site-footer" class="border-t border-ink/10 bg-paper py-16 text-slate">
     <div class="mx-auto max-w-[1600px] px-6 md:px-12 lg:px-14">
-      <div class="grid grid-cols-1 gap-12 border-b border-white/10 pb-14 md:grid-cols-12">
+      <div class="grid grid-cols-1 gap-12 border-b border-ink/10 pb-14 md:grid-cols-12">
         <div class="md:col-span-5">
-          <a href="#hero" class="inline-flex items-baseline gap-0.5 font-display text-2xl text-warm-white">
+          <a href="#hero" class="inline-flex items-baseline gap-0.5 font-display text-2xl text-ink">
             VELORÉ<sup class="font-mono text-[9px] opacity-65">EV</sup>
           </a>
-          <p class="mt-4 max-w-[360px] text-[13.5px] leading-[1.7] text-silver">
+          <p class="mt-4 max-w-[360px] text-[13.5px] leading-[1.7] text-slate">
             The Art of Electric Performance. Fictional luxury electric automotive marque crafted for cinematic digital storytelling.
           </p>
         </div>
 
         <div class="md:col-span-3">
-          <p class="font-mono text-[10.5px] uppercase tracking-[0.18em] text-warm-white">Navigation</p>
+          <p class="font-mono text-[10.5px] uppercase tracking-[0.18em] text-ink">Navigation</p>
           <ul class="mt-4 space-y-2.5 text-[13px]">
-            <li><a href="#hero" class="transition-colors hover:text-warm-white">Home</a></li>
-            <li><a href="#showroom-preview" data-future-route="showroom.html" class="transition-colors hover:text-warm-white">Showroom</a></li>
-            <li><a href="#brand-vision" data-future-route="vision.html" class="transition-colors hover:text-warm-white">Our Vision</a></li>
-            <li><a href="#final-cta" data-future-route="contact.html" class="transition-colors hover:text-warm-white">Contact</a></li>
+            <li><a href="#hero" class="transition-colors hover:text-ink">Home</a></li>
+            <li><a href="#showroom-preview" data-future-route="showroom.html" class="transition-colors hover:text-ink">Showroom</a></li>
+            <li><a href="#brand-vision" data-future-route="vision.html" class="transition-colors hover:text-ink">Our Vision</a></li>
+            <li><a href="#final-cta" data-future-route="contact.html" class="transition-colors hover:text-ink">Contact</a></li>
           </ul>
         </div>
 
         <div class="md:col-span-2">
-          <p class="font-mono text-[10.5px] uppercase tracking-[0.18em] text-warm-white">Models</p>
+          <p class="font-mono text-[10.5px] uppercase tracking-[0.18em] text-ink">Models</p>
           <ul class="mt-4 space-y-2.5 text-[13px]">
-            <li><button type="button" data-open-enquiry="VELORÉ GT" class="transition-colors hover:text-warm-white">VELORÉ GT</button></li>
-            <li><button type="button" data-open-enquiry="VELORÉ ONE" class="transition-colors hover:text-warm-white">VELORÉ ONE</button></li>
-            <li><button type="button" data-open-enquiry="VELORÉ X" class="transition-colors hover:text-warm-white">VELORÉ X</button></li>
-            <li><button type="button" data-open-enquiry="VELORÉ S" class="transition-colors hover:text-warm-white">VELORÉ S</button></li>
+            <li><button type="button" data-open-enquiry="VELORÉ GT" class="transition-colors hover:text-ink">VELORÉ GT</button></li>
+            <li><button type="button" data-open-enquiry="VELORÉ ONE" class="transition-colors hover:text-ink">VELORÉ ONE</button></li>
+            <li><button type="button" data-open-enquiry="VELORÉ X" class="transition-colors hover:text-ink">VELORÉ X</button></li>
+            <li><button type="button" data-open-enquiry="VELORÉ S" class="transition-colors hover:text-ink">VELORÉ S</button></li>
           </ul>
         </div>
 
         <div class="md:col-span-2">
-          <p class="font-mono text-[10.5px] uppercase tracking-[0.18em] text-warm-white">Social</p>
+          <p class="font-mono text-[10.5px] uppercase tracking-[0.18em] text-ink">Social</p>
           <ul class="mt-4 space-y-2.5 text-[13px]">
-            <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-warm-white">Instagram</a></li>
-            <li><a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-warm-white">YouTube</a></li>
-            <li><a href="https://x.com" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-warm-white">X / Twitter</a></li>
-            <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-warm-white">LinkedIn</a></li>
+            <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-ink">Instagram</a></li>
+            <li><a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-ink">YouTube</a></li>
+            <li><a href="https://x.com" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-ink">X / Twitter</a></li>
+            <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-ink">LinkedIn</a></li>
           </ul>
         </div>
       </div>
 
-      <div class="mt-8 flex flex-col justify-between gap-4 text-[12px] text-silver/70 sm:flex-row sm:items-center">
+      <div class="mt-8 flex flex-col justify-between gap-4 text-[12px] text-slate/70 sm:flex-row sm:items-center">
         <div class="space-y-1">
           <p>&copy; 2026 VELORÉ Automobiles. Concept Brand Showcase. All rights reserved.</p>
           <!-- Required by the model's CC BY 4.0 license -->
-          <p class="text-[11px] text-silver/50">
+          <p class="text-[11px] text-slate/50">
             Hero 3D model: <a class="underline-offset-2 hover:underline" href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener">CarConcept</a>
             by Eric Chadwick (Darmstadt Graphics Group), <a class="underline-offset-2 hover:underline" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, recoloured.
           </p>
         </div>
-        <p class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-silver/60">
+        <p class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-slate/60">
           Beyond the Limits of Electric
         </p>
       </div>
@@ -781,20 +855,20 @@
     class="enquiry-modal fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
   >
     <!-- Backdrop -->
-    <div id="enquiry-backdrop" class="absolute inset-0 bg-black/80 opacity-0 backdrop-blur-md"></div>
+    <div id="enquiry-backdrop" class="absolute inset-0 bg-ink/35 opacity-0 backdrop-blur-md"></div>
 
     <!-- Modal Panel -->
     <div
       id="enquiry-panel"
       data-lenis-prevent
-      class="relative z-10 max-h-[92svh] w-full max-w-[600px] overflow-y-auto rounded-[6px] border border-white/15 bg-graphite p-6 text-warm-white shadow-2xl opacity-0 md:p-10"
+      class="relative z-10 max-h-[92svh] w-full max-w-[600px] overflow-y-auto rounded-[6px] border border-ink/15 bg-mist p-6 text-ink shadow-2xl opacity-0 md:p-10"
     >
-      <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
+      <div class="flex items-start justify-between gap-4 border-b border-ink/10 pb-5">
         <div>
-          <p class="font-mono text-[10.5px] uppercase tracking-[0.2em] text-champagne">
+          <p class="font-mono text-[10.5px] uppercase tracking-[0.2em] text-electric-red">
             Private Client Enquiry
           </p>
-          <h2 id="enquiry-modal-title" class="mt-1.5 font-display text-2xl text-warm-white md:text-3xl">
+          <h2 id="enquiry-modal-title" class="mt-1.5 font-display text-2xl text-ink md:text-3xl">
             Pre-book Your VELORÉ
           </h2>
         </div>
@@ -802,7 +876,7 @@
           id="enquiry-close"
           type="button"
           aria-label="Close enquiry modal"
-          class="inline-flex h-9 w-9 items-center justify-center rounded-[4px] border border-white/15 text-silver transition-colors hover:border-white/40 hover:text-warm-white"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-[4px] border border-ink/15 text-slate transition-colors hover:border-ink/40 hover:text-ink"
         >
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
             <path d="M1 1L13 13M13 1L1 13" stroke="currentColor" stroke-width="1.4" />
@@ -813,14 +887,14 @@
       <form id="enquiry-form" novalidate class="mt-6 space-y-5">
         <!-- Selected Vehicle -->
         <div>
-          <label for="enquiry-vehicle" class="block font-mono text-[10.5px] uppercase tracking-[0.16em] text-silver">
+          <label for="enquiry-vehicle" class="block font-mono text-[10.5px] uppercase tracking-[0.16em] text-slate">
             Selected Model *
           </label>
           <select
             id="enquiry-vehicle"
             name="vehicle"
             required
-            class="mt-2 w-full rounded-[4px] border border-white/15 bg-obsidian px-4 py-3 text-[13.5px] text-warm-white outline-none transition-colors focus:border-champagne"
+            class="mt-2 w-full rounded-[4px] border border-ink/15 bg-paper px-4 py-3 text-[13.5px] text-ink outline-none transition-colors focus:border-ink"
           >
             <option value="VELORÉ GT">VELORÉ GT — Electric Grand Tourer</option>
             <option value="VELORÉ ONE">VELORÉ ONE — Electric Hypercar</option>
@@ -832,7 +906,7 @@
         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <!-- Full Name -->
           <div>
-            <label for="enquiry-name" class="block font-mono text-[10.5px] uppercase tracking-[0.16em] text-silver">
+            <label for="enquiry-name" class="block font-mono text-[10.5px] uppercase tracking-[0.16em] text-slate">
               Full Name *
             </label>
             <input
@@ -841,14 +915,14 @@
               type="text"
               required
               placeholder="Alexander Vance"
-              class="mt-2 w-full rounded-[4px] border border-white/15 bg-obsidian px-4 py-3 text-[13.5px] text-warm-white placeholder:text-silver/40 outline-none transition-colors focus:border-champagne"
+              class="mt-2 w-full rounded-[4px] border border-ink/15 bg-paper px-4 py-3 text-[13.5px] text-ink placeholder:text-slate/50 outline-none transition-colors focus:border-ink"
             />
             <p class="field-error mt-1.5 hidden text-[11.5px] text-electric-red" data-error-for="enquiry-name"></p>
           </div>
 
           <!-- Email -->
           <div>
-            <label for="enquiry-email" class="block font-mono text-[10.5px] uppercase tracking-[0.16em] text-silver">
+            <label for="enquiry-email" class="block font-mono text-[10.5px] uppercase tracking-[0.16em] text-slate">
               Email Address *
             </label>
             <input
@@ -857,7 +931,7 @@
               type="email"
               required
               placeholder="alexander@domain.com"
-              class="mt-2 w-full rounded-[4px] border border-white/15 bg-obsidian px-4 py-3 text-[13.5px] text-warm-white placeholder:text-silver/40 outline-none transition-colors focus:border-champagne"
+              class="mt-2 w-full rounded-[4px] border border-ink/15 bg-paper px-4 py-3 text-[13.5px] text-ink placeholder:text-slate/50 outline-none transition-colors focus:border-ink"
             />
             <p class="field-error mt-1.5 hidden text-[11.5px] text-electric-red" data-error-for="enquiry-email"></p>
           </div>
@@ -865,7 +939,7 @@
 
         <!-- Phone Number -->
         <div>
-          <label for="enquiry-phone" class="block font-mono text-[10.5px] uppercase tracking-[0.16em] text-silver">
+          <label for="enquiry-phone" class="block font-mono text-[10.5px] uppercase tracking-[0.16em] text-slate">
             Phone / WhatsApp Number *
           </label>
           <input
@@ -874,14 +948,14 @@
             type="tel"
             required
             placeholder="+41 44 000 00 00"
-            class="mt-2 w-full rounded-[4px] border border-white/15 bg-obsidian px-4 py-3 text-[13.5px] text-warm-white placeholder:text-silver/40 outline-none transition-colors focus:border-champagne"
+            class="mt-2 w-full rounded-[4px] border border-ink/15 bg-paper px-4 py-3 text-[13.5px] text-ink placeholder:text-slate/50 outline-none transition-colors focus:border-ink"
           />
           <p class="field-error mt-1.5 hidden text-[11.5px] text-electric-red" data-error-for="enquiry-phone"></p>
         </div>
 
         <!-- Message -->
         <div>
-          <label for="enquiry-message" class="block font-mono text-[10.5px] uppercase tracking-[0.16em] text-silver">
+          <label for="enquiry-message" class="block font-mono text-[10.5px] uppercase tracking-[0.16em] text-slate">
             Preferred Specification / Message *
           </label>
           <textarea
@@ -890,14 +964,14 @@
             rows="3"
             required
             placeholder="Interested in private viewing, bespoke finish consultation, and Series I delivery timeline."
-            class="mt-2 w-full rounded-[4px] border border-white/15 bg-obsidian px-4 py-3 text-[13.5px] text-warm-white placeholder:text-silver/40 outline-none transition-colors focus:border-champagne"
+            class="mt-2 w-full rounded-[4px] border border-ink/15 bg-paper px-4 py-3 text-[13.5px] text-ink placeholder:text-slate/50 outline-none transition-colors focus:border-ink"
           ></textarea>
           <p class="field-error mt-1.5 hidden text-[11.5px] text-electric-red" data-error-for="enquiry-message"></p>
         </div>
 
         <!-- Static Enquiry Notice -->
-        <p class="rounded-[4px] border border-white/10 bg-obsidian/70 px-4 py-3 text-[11.5px] leading-[1.6] text-silver">
-          <strong class="font-medium text-warm-white">Enquiry Notice:</strong> This static showcase prepares a direct enquiry for a VELORÉ advisor via WhatsApp or Email. No binding reservation or payment is processed here.
+        <p class="rounded-[4px] border border-ink/10 bg-paper/70 px-4 py-3 text-[11.5px] leading-[1.6] text-slate">
+          <strong class="font-medium text-ink">Enquiry Notice:</strong> This static showcase prepares a direct enquiry for a VELORÉ advisor via WhatsApp or Email. No binding reservation or payment is processed here.
         </p>
 
         <!-- Action Buttons -->
@@ -905,7 +979,7 @@
           <button
             type="submit"
             data-channel="whatsapp"
-            class="inline-flex items-center justify-center gap-2 rounded-[4px] bg-warm-white px-5 py-3.5 text-[12.5px] font-medium text-[#111114] transition-colors hover:bg-champagne"
+            class="inline-flex items-center justify-center gap-2 rounded-[4px] bg-ink px-5 py-3.5 text-[12.5px] font-medium text-paper transition-colors hover:bg-electric-red"
           >
             <span>Send via WhatsApp</span>
             <span>&rarr;</span>
@@ -913,7 +987,7 @@
           <button
             type="submit"
             data-channel="email"
-            class="inline-flex items-center justify-center gap-2 rounded-[4px] border border-white/20 bg-obsidian px-5 py-3.5 text-[12.5px] font-medium text-warm-white transition-colors hover:border-champagne hover:text-champagne"
+            class="inline-flex items-center justify-center gap-2 rounded-[4px] border border-ink/20 bg-paper px-5 py-3.5 text-[12.5px] font-medium text-ink transition-colors hover:border-ink"
           >
             <span>Send via Email</span>
             <span>&rarr;</span>
@@ -923,11 +997,11 @@
 
       <!-- Confirmation View -->
       <div id="enquiry-confirmation" class="mt-6 hidden space-y-5">
-        <div class="rounded-[4px] border border-champagne/40 bg-obsidian p-5">
-          <p class="font-mono text-[10.5px] uppercase tracking-[0.18em] text-champagne">
+        <div class="rounded-[4px] border border-ink/15 bg-paper p-5">
+          <p class="font-mono text-[10.5px] uppercase tracking-[0.18em] text-electric-red">
             Enquiry Prepared
           </p>
-          <p id="enquiry-summary-text" class="mt-2 text-[13.5px] leading-[1.65] text-warm-white/90"></p>
+          <p id="enquiry-summary-text" class="mt-2 text-[13.5px] leading-[1.65] text-ink/90"></p>
         </div>
         <div class="flex flex-wrap gap-3">
           <a
@@ -935,7 +1009,7 @@
             href="#"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 rounded-[4px] bg-warm-white px-5 py-3 text-[12.5px] font-medium text-[#111114] transition-colors hover:bg-champagne"
+            class="inline-flex items-center gap-2 rounded-[4px] bg-ink px-5 py-3 text-[12.5px] font-medium text-paper transition-colors hover:bg-electric-red"
           >
             <span>Open Enquiry Dispatch</span>
             <span>&rarr;</span>
@@ -943,7 +1017,7 @@
           <button
             id="enquiry-reset-btn"
             type="button"
-            class="inline-flex items-center rounded-[4px] border border-white/15 px-5 py-3 text-[12.5px] font-medium text-silver hover:text-warm-white"
+            class="inline-flex items-center rounded-[4px] border border-ink/15 px-5 py-3 text-[12.5px] font-medium text-slate hover:text-ink"
           >
             Edit Details
           </button>
@@ -963,19 +1037,19 @@
     aria-labelledby="spec-drawer-title"
     class="enquiry-modal fixed inset-0 z-50 flex items-center justify-end p-0 sm:p-5"
   >
-    <div id="spec-backdrop" class="absolute inset-0 bg-black/75 opacity-0 backdrop-blur-md"></div>
+    <div id="spec-backdrop" class="absolute inset-0 bg-ink/35 opacity-0 backdrop-blur-md"></div>
     <div
       id="spec-panel"
       data-lenis-prevent
-      class="relative z-10 flex h-full w-full max-w-[540px] flex-col justify-between overflow-y-auto border border-white/15 bg-obsidian p-7 text-warm-white opacity-0 sm:rounded-[6px] md:p-10"
+      class="relative z-10 flex h-full w-full max-w-[540px] flex-col justify-between overflow-y-auto border border-ink/15 bg-paper p-7 text-ink opacity-0 sm:rounded-[6px] md:p-10"
     >
       <div>
-        <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
+        <div class="flex items-start justify-between gap-4 border-b border-ink/10 pb-5">
           <div>
-            <p id="spec-drawer-category" class="font-mono text-[10.5px] uppercase tracking-[0.2em] text-champagne">
+            <p id="spec-drawer-category" class="font-mono text-[10.5px] uppercase tracking-[0.2em] text-electric-red">
               Electric Grand Tourer
             </p>
-            <h2 id="spec-drawer-title" class="mt-1.5 font-display text-3xl text-warm-white">
+            <h2 id="spec-drawer-title" class="mt-1.5 font-display text-3xl text-ink">
               VELORÉ GT
             </h2>
           </div>
@@ -983,30 +1057,30 @@
             id="spec-close"
             type="button"
             aria-label="Close vehicle specifications"
-            class="inline-flex h-9 w-9 items-center justify-center rounded-[4px] border border-white/15 text-silver hover:text-warm-white"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-[4px] border border-ink/15 text-slate hover:text-ink"
           >
             &times;
           </button>
         </div>
 
-        <div class="mt-6 aspect-[16/9] w-full overflow-hidden rounded-[4px] border border-white/10">
+        <div class="mt-6 aspect-[16/9] w-full overflow-hidden rounded-[4px] border border-ink/10">
           <img id="spec-drawer-img" src="./assets/images/velore-gt.jpg" alt="" class="h-full w-full object-cover" />
         </div>
 
-        <p id="spec-drawer-desc" class="mt-6 text-[14px] leading-[1.7] text-silver"></p>
+        <p id="spec-drawer-desc" class="mt-6 text-[14px] leading-[1.7] text-slate"></p>
 
-        <dl id="spec-drawer-list" class="mt-6 divide-y divide-white/10 border-y border-white/10 font-mono text-[12px]"></dl>
+        <dl id="spec-drawer-list" class="mt-6 divide-y divide-ink/10 border-y border-ink/10 font-mono text-[12px]"></dl>
       </div>
 
       <div class="mt-8 space-y-3">
         <button
           id="spec-prebook-btn"
           type="button"
-          class="w-full rounded-[4px] bg-warm-white px-6 py-3.5 text-[13px] font-medium text-[#111114] transition-colors hover:bg-champagne"
+          class="w-full rounded-[4px] bg-ink px-6 py-3.5 text-[13px] font-medium text-paper transition-colors hover:bg-electric-red"
         >
           Pre-book This Model
         </button>
-        <p class="text-center font-mono text-[10px] uppercase tracking-[0.14em] text-silver/70">
+        <p class="text-center font-mono text-[10px] uppercase tracking-[0.14em] text-slate/70">
           Fictional Concept Specifications — Full Showroom Page Coming in Stage 2
         </p>
       </div>
@@ -1018,7 +1092,7 @@
     id="route-toast"
     role="status"
     aria-live="polite"
-    class="pointer-events-none fixed bottom-6 right-6 z-50 max-w-[340px] translate-y-4 rounded-[4px] border border-champagne/40 bg-obsidian/95 px-5 py-3.5 text-[12.5px] text-warm-white opacity-0 shadow-2xl backdrop-blur-md transition-all duration-300"
+    class="pointer-events-none fixed bottom-6 right-6 z-50 max-w-[340px] translate-y-4 rounded-[4px] border border-ink/15 bg-paper/95 px-5 py-3.5 text-[12.5px] text-ink opacity-0 shadow-2xl backdrop-blur-md transition-all duration-300"
   ></div>
 
 </body>

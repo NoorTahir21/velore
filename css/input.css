@@ -14,8 +14,8 @@
   }
 
   html {
-    background-color: #0B0B0D;
-    color: #F5F3EE;
+    background-color: #FAF9F6;
+    color: #111114;
     font-family: "Space Mono", ui-monospace, monospace;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -23,15 +23,15 @@
   }
 
   body {
-    background-color: #0B0B0D;
-    color: #F5F3EE;
+    background-color: #FAF9F6;
+    color: #111114;
     overflow-x: clip; /* not hidden: hidden makes body a scroll container and breaks position: sticky */
     selection-background-color: #C9B89D;
   }
 
   ::selection {
-    background-color: rgba(201, 184, 157, 0.28);
-    color: #F5F3EE;
+    background-color: rgba(217, 43, 43, 0.18);
+    color: #111114;
   }
 }
 
@@ -93,7 +93,7 @@ html.lenis body {
   pointer-events: none;
   z-index: 90;
   opacity: 0.028;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.7) 0.5px, transparent 0.5px);
+  background-image: radial-gradient(rgba(17, 17, 20, 0.6) 0.5px, transparent 0.5px);
   background-size: 3px 3px;
 }
 
@@ -167,17 +167,18 @@ html.lenis body {
 }
 
 .site-header.is-light.is-hero-dark .header-cta,
-.site-header.is-dark .header-cta {
+.site-header.is-light.is-hero-dark .header-cta {
   background-color: #F5F3EE;
   color: #111114;
 }
 
+/* Below the hero: frosted paper bar, ink text (class name kept for navigation.js) */
 .site-header.is-dark {
-  color: #F5F3EE;
-  background-color: rgba(11, 11, 13, 0.82);
+  color: #111114;
+  background-color: rgba(250, 249, 246, 0.82);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(17, 17, 20, 0.08);
 }
 
 /* Underline link hover */
@@ -263,7 +264,7 @@ html.lenis body {
   font-size: 11px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #c9b89d;
+  color: #d92b2b;
 }
 
 .section-label-dot {
@@ -289,32 +290,32 @@ html.lenis body {
 }
 
 .btn-solid {
-  background: #c9b89d;
-  color: #111114;
+  background: #111114;
+  color: #faf9f6;
 }
 
 .btn-solid:hover {
-  background: #f5f3ee;
+  background: #d92b2b;
 }
 
 .btn-ghost {
-  border: 1px solid rgba(245, 243, 238, 0.25);
-  color: #f5f3ee;
+  border: 1px solid rgba(17, 17, 20, 0.25);
+  color: #111114;
 }
 
 .btn-ghost:hover {
-  border-color: #f5f3ee;
+  border-color: #111114;
 }
 
 .btn-light {
-  background: #f5f3ee;
-  color: #111114;
+  background: #111114;
+  color: #faf9f6;
   padding: 1.1rem 1.8rem;
   font-size: 14px;
 }
 
 .btn-light:hover {
-  background: #c9b89d;
+  background: #d92b2b;
 }
 
 /* Performance metric rows */
@@ -331,36 +332,36 @@ html.lenis body {
   position: absolute;
   inset: 0 0 auto 0;
   height: 1px;
-  background: rgba(245, 243, 238, 0.14);
+  background: rgba(17, 17, 20, 0.14);
   transform-origin: left center;
 }
 
 .metric-index {
   font-family: "Space Mono", ui-monospace, monospace;
   font-size: 11px;
-  color: #c9b89d;
+  color: #d92b2b;
 }
 
 .metric-value {
   font-family: "Orbitron", sans-serif;
   font-weight: 700;
-  font-size: clamp(3rem, 8vw, 7.5rem);
+  font-size: clamp(2.25rem, 5vw, 4.75rem);
   line-height: 1;
-  color: #f5f3ee;
+  color: #111114;
   font-variant-numeric: tabular-nums;
 }
 
 .metric-unit {
   margin-left: 0.5rem;
   font-size: 0.3em;
-  color: #c9b89d;
+  color: #d92b2b;
 }
 
 .metric-label {
   grid-column: 2;
   margin-top: 0.75rem;
   font-size: 14px;
-  color: #9e9ea8;
+  color: #5e5e68;
 }
 
 @media (min-width: 768px) {
@@ -381,7 +382,7 @@ html.lenis body {
 /* Electric innovation */
 .innov-item {
   padding: 2.5rem 0;
-  border-top: 1px solid rgba(245, 243, 238, 0.1);
+  border-top: 1px solid rgba(17, 17, 20, 0.1);
 }
 
 .innov-head {
@@ -395,24 +396,24 @@ html.lenis body {
 }
 
 .innov-index {
-  color: #c9b89d;
+  color: #d92b2b;
 }
 
 .innov-tag {
-  color: #9e9ea8;
+  color: #5e5e68;
 }
 
 .innov-bar {
   flex: 1;
   height: 1px;
-  background: rgba(245, 243, 238, 0.12);
+  background: rgba(17, 17, 20, 0.12);
   overflow: hidden;
 }
 
 .innov-bar span {
   display: block;
   height: 100%;
-  background: #c9b89d;
+  background: #d92b2b;
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
@@ -434,7 +435,7 @@ html.lenis body {
   top: 12vh;
   height: 76vh;
   overflow: hidden;
-  background: #0b0b0d;
+  background: #f0ede8;
 }
 
 .innov-img {
@@ -460,7 +461,7 @@ html.lenis body {
   font-family: "Space Mono", ui-monospace, monospace;
   font-size: 11px;
   letter-spacing: 0.2em;
-  color: rgba(245, 243, 238, 0.8);
+  color: rgba(17, 17, 20, 0.75);
 }
 
 @media (min-width: 1024px) {
@@ -485,7 +486,7 @@ html.lenis body {
   position: relative;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: #131317;
+  background: #f0ede8;
 }
 
 .model-media img {
@@ -514,7 +515,7 @@ html.lenis body {
   font-size: 11px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #c9b89d;
+  color: #d92b2b;
 }
 
 .model-name {
@@ -522,12 +523,12 @@ html.lenis body {
   font-weight: 700;
   font-size: clamp(1.8rem, 3.2vw, 2.8rem);
   line-height: 1;
-  color: #f5f3ee;
+  color: #111114;
 }
 
 .model-line {
   font-size: 15px;
-  color: #9e9ea8;
+  color: #5e5e68;
 }
 
 .model-actions {
@@ -541,13 +542,13 @@ html.lenis body {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  border-bottom: 1px solid rgba(245, 243, 238, 0.35);
+  border-bottom: 1px solid rgba(17, 17, 20, 0.35);
   padding-bottom: 0.35rem;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #f5f3ee;
+  color: #111114;
   transition: border-color 0.3s;
 }
 
@@ -556,7 +557,7 @@ html.lenis body {
 }
 
 .model-link:hover {
-  border-color: #c9b89d;
+  border-color: #d92b2b;
 }
 
 .model-link:hover span {
@@ -568,12 +569,266 @@ html.lenis body {
   font-size: 11px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #9e9ea8;
+  color: #5e5e68;
   transition: color 0.3s;
 }
 
 .model-specs:hover {
-  color: #f5f3ee;
+  color: #111114;
+}
+
+/* ===== Configurator (js/configurator.js) ===== */
+.cfg-stage {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.cfg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.cfg-loader {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6rem;
+  height: 1px;
+  overflow: hidden;
+  background: rgba(17, 17, 20, 0.1);
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.cfg-loader span {
+  display: block;
+  width: 33%;
+  height: 100%;
+  background: rgba(17, 17, 20, 0.45);
+  animation: hero-loader 1.4s ease-in-out infinite;
+}
+
+/* Spinner only on first load or when a still takes a moment; delayed so cached picks never flash it */
+.cfg-stage.is-empty .cfg-loader,
+.cfg-stage.is-busy .cfg-loader {
+  opacity: 1;
+  transition-delay: 0.25s;
+}
+
+.cfg-view {
+  position: absolute;
+  left: 1.25rem;
+  bottom: 1.1rem;
+  z-index: 3;
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(17, 17, 20, 0.75);
+  padding: 0.45rem 0.7rem;
+  border-radius: 3px;
+  background: rgba(250, 249, 246, 0.82);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+@media (max-width: 639px) {
+  .cfg-view {
+    left: 0.6rem;
+    bottom: 0.6rem;
+    padding: 0.3rem 0.5rem;
+    font-size: 9px;
+  }
+}
+
+.cfg-stage.is-fallback .cfg-view {
+  display: none;
+}
+
+.cfg-tabs {
+  display: flex;
+  gap: 1.75rem;
+  border-bottom: 1px solid rgba(17, 17, 20, 0.12);
+}
+
+.cfg-tabs button {
+  position: relative;
+  padding: 0 0 0.9rem;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #5e5e68;
+  transition: color 0.3s;
+}
+
+.cfg-tabs button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: #d92b2b;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cfg-tabs button[aria-selected="true"] {
+  color: #111114;
+}
+
+.cfg-tabs button[aria-selected="true"]::after {
+  transform: scaleX(1);
+}
+
+.cfg-tabs button:hover {
+  color: #111114;
+}
+
+.cfg-pane {
+  padding-top: 1.75rem;
+  min-height: 15rem; /* tallest pane (wheels), so the summary does not jump between tabs */
+}
+
+.cfg-choice {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #5e5e68;
+}
+
+.cfg-choice strong {
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: #111114;
+}
+
+.cfg-swatches {
+  display: flex;
+  gap: 0.9rem;
+  overflow-x: auto;
+  padding: 4px; /* room for the selected ring */
+  margin: -4px;
+  scrollbar-width: none;
+}
+
+.cfg-swatch {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 9999px;
+  box-shadow: 0 0 0 1px rgba(17, 17, 20, 0.12);
+  transition: box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cfg-swatch span {
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  /* soft highlight so the swatch reads as paint, not a flat dot */
+  background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, 0.25)) !important;
+  background-blend-mode: soft-light;
+  box-shadow: inset 0 0 0 1px rgba(17, 17, 20, 0.12);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cfg-swatch:hover span {
+  transform: scale(1.06);
+}
+
+.cfg-swatch.is-active {
+  box-shadow: 0 0 0 1.5px #111114;
+}
+
+.cfg-rows {
+  display: grid;
+}
+
+.cfg-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 0.9rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid rgba(17, 17, 20, 0.08);
+  text-align: left;
+  opacity: 0.55;
+  transition: opacity 0.3s;
+}
+
+.cfg-row:first-child {
+  border-top: 0;
+}
+
+.cfg-row:hover,
+.cfg-row.is-active {
+  opacity: 1;
+}
+
+.cfg-dot {
+  grid-row: span 2;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  box-shadow: inset 0 0 0 1px rgba(17, 17, 20, 0.15);
+}
+
+.cfg-row.is-active .cfg-dot {
+  box-shadow: inset 0 0 0 1px rgba(17, 17, 20, 0.15), 0 0 0 3px #f0ede8, 0 0 0 4.5px #111114;
+}
+
+.cfg-row-name {
+  font-family: "Orbitron", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: #111114;
+}
+
+.cfg-row-note {
+  font-size: 12px;
+  color: #5e5e68;
+}
+
+.cfg-summary {
+  border-top: 1px solid rgba(17, 17, 20, 0.12);
+}
+
+.cfg-summary div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgba(17, 17, 20, 0.08);
+  font-size: 12.5px;
+}
+
+.cfg-summary dt {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #5e5e68;
+}
+
+.cfg-summary dd {
+  text-align: right;
+  color: #111114;
 }
 
 /* Custom subtle scrollbar */
@@ -582,16 +837,16 @@ html.lenis body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0B0B0D;
+  background: #FAF9F6;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2A2A32;
+  background: #CFCBC4;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #C9B89D;
+  background: #D92B2B;
 }
 
 /* Modal transitions */

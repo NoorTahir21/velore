@@ -154,11 +154,11 @@
         row.className = "flex items-center justify-between py-3.5";
 
         const dt = document.createElement("dt");
-        dt.className = "text-silver";
+        dt.className = "text-slate";
         dt.textContent = label;
 
         const dd = document.createElement("dd");
-        dd.className = "text-warm-white text-right";
+        dd.className = "text-ink text-right";
         dd.textContent = val;
 
         row.appendChild(dt);
@@ -361,6 +361,12 @@
     init() {
       const { openModal } = initEnquiryModal();
       initSpecDrawer(openModal);
+      // Used by the configurator: opens the modal with the model selected and the message prefilled.
+      this.open = (vehicleName, message) => {
+        openModal(vehicleName);
+        const field = document.getElementById("enquiry-message");
+        if (field && message) field.value = message;
+      };
     },
   };
 })();

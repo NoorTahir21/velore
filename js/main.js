@@ -10,6 +10,7 @@
     if (V.Animations) V.Animations.init(); // creates Lenis, which the hero intro pauses
     if (V.Hero) V.Hero.init();
     if (V.Sections) V.Sections.init(); // after the hero, so its pin spacing exists first
+    if (V.Configurator) V.Configurator.init();
     if (V.Navigation) V.Navigation.init();
     if (V.Enquiry) V.Enquiry.init();
 

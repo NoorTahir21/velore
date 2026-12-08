@@ -16,6 +16,7 @@ velore/
 │   ├── main.js           # App entry point
 │   ├── animations.js     # GSAP timelines, ScrollTrigger parallax, Lenis, Detail Points dock
 │   ├── enquiry.js        # Pre-book Enquiry Modal & Spec Drawer (WhatsApp / Email handoff)
+│   ├── configurator.js   # "Make it yours" configurator: OPTIONS (paint, wheels, interior) and state
 │   └── navigation.js     # Adaptive header contrast, mobile drawer, placeholder route handling
 └── assets/
     └── images/           # Studio automotive photography
@@ -73,6 +74,7 @@ The hero car is a real-time 3D model rendered with Three.js (`js/car3d.js`); the
 - **Run it from a local server.** The car is an ES module and loads a model file, which browsers block on `file://`. From this folder run `python -m http.server 8080` and open http://localhost:8080 (or use VS Code's Live Server).
 - **Model:** `assets/models/carconcept/` — "CarConcept" by Eric Chadwick (Darmstadt Graphics Group), based on a CC0 model by Unity Fan. License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (credit is in the footer; keep it). Source: https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept. Paint, interior and tyres are recoloured in code; its plate and steering-hub logos are hidden.
 - **Tuning:** door hinge and opening angle (`HINGE`, `DOOR_LIFT`, `DOOR_OUT`), framing (`frame()`), and the four dark "Detail points" camera angles (`SHOTS`) are at the top of `js/car3d.js`. Scroll timings are the `T` table in `js/hero.js`.
+- **Configurator:** `js/configurator.js` renders stills of the same 3D car through `renderStill()` in `js/car3d.js` (camera angles in `STILLS`). To add a paint, wheel or interior, add an entry to `OPTIONS`: display name, swatch colour, and the model materials to recolour. The model has one wheel design, so wheel options change finish (rims and calipers), not spokes. Its stills are lit by `assets/env/studio_small_09_1k.hdr` ("Studio Small 09", Poly Haven, CC0) and use a long lens; the hero keeps its own lighting.
 - **Fallback:** if WebGL or the model fails, the hero shows `assets/images/hero-velore-profile.jpg` instead.
 - **Size:** the model is about 11 MB. Compressing it (for example with gltf-transform + meshopt) would cut load time substantially.
 
