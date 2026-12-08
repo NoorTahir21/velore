@@ -1,0 +1,364 @@
+/**
+ * VELORÉ — real-time 3D hero car (Three.js, ES module).
+ * Renders the concept car into #hero-car-canvas and exposes window.VELORE.car3d:
+ *   update({ door, cam })  door 0..1 = closed..open, cam 0..1+ = side view..cabin push-in (>1 keeps drifting)
+ *   detailShots            Promise<string[]> of 4 dark studio renders (object URLs) for the "Detail points" scene
+ * hero.js drives it through window.VELORE.heroState, so it works whether this loads before or after hero.js.
+ *
+ * Model: "CarConcept" by Eric Chadwick (Darmstadt Graphics Group), from a CC0 model by Unity Fan,
+ * CC BY 4.0, Khronos glTF-Sample-Assets. Credit kept in README.md and the footer.
+ */
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { Reflector } from "three/addons/objects/Reflector.js";
+
+const MODEL_URL = "./assets/models/carconcept/CarConcept.gltf";
+const GROUND_Y = 0.108; // tyre contact height in model units
+const CAR_LEN = 4.36;
+const CAR_MID_Z = 0.24;
+// Door hinge (model units): front of the door, just under the window line. The rear lifts and swings out.
+const HINGE = { L: new THREE.Vector3(0.95, 0.8, 0.9), R: new THREE.Vector3(-0.95, 0.8, 0.9) };
+const DOOR_LIFT = THREE.MathUtils.degToRad(68);
+const DOOR_OUT = THREE.MathUtils.degToRad(12);
+
+const canvas = document.getElementById("hero-car-canvas");
+const V = (window.VELORE = window.VELORE || {});
+V.heroState = V.heroState || { door: 0, cam: 0 };
+
+if (canvas) init().catch((err) => {
+  console.error("VELORÉ 3D car failed to load; showing the photo fallback.", err);
+  V.car3dFailed = true; // read by hero.js if it starts after this
+  document.dispatchEvent(new CustomEvent("velore:car-failed"));
+});
+
+async function init() {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.autoUpdate = false; // only the doors move the shadow; camera moves reuse it
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+  const camera = new THREE.PerspectiveCamera(20, 1, 0.05, 100);
+
+  // Warm key light from the upper front-left, as in the reference studio.
+  const key = new THREE.DirectionalLight(0xffe6cc, 2.2);
+  key.position.set(1.5, 8, 2.5); // high, so the shadow falls under the car where the camera sees it
+  key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.radius = 8;
+  key.shadow.bias = -0.0004;
+  Object.assign(key.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 20 });
+  scene.add(key);
+  const fill = new THREE.HemisphereLight(0xfff4e8, 0x4a3a2e, 0.6);
+  scene.add(fill);
+  const rim = new THREE.DirectionalLight(0xffd2a8, 0);
+  rim.position.set(-3, 3, -6);
+  scene.add(rim);
+
+  // Soft contact shadow + a reflection that fades out away from the car.
+  const shadowFloor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.32 }));
+  shadowFloor.rotation.x = -Math.PI / 2;
+  shadowFloor.position.y = GROUND_Y + 0.002;
+  shadowFloor.receiveShadow = true;
+  shadowFloor.material.depthWrite = false; // must not hide the reflection 2 mm below it
+  scene.add(shadowFloor);
+
+  // Contact shadow: a soft dark ellipse right under the body, which grounds the car more than the shadow map alone.
+  const contact = new THREE.Mesh(
+    new THREE.PlaneGeometry(2.9, 5.2),
+    new THREE.MeshBasicMaterial({ map: radialTexture(), transparent: true, depthWrite: false, opacity: 0.75 })
+  );
+  contact.rotation.x = -Math.PI / 2;
+  contact.position.set(0, GROUND_Y + 0.004, CAR_MID_Z);
+  contact.renderOrder = 2;
+  scene.add(contact);
+
+  const mirror = new Reflector(new THREE.PlaneGeometry(14, 10), {
+    textureWidth: 1024,
+    textureHeight: 1024,
+    shader: fadingReflectorShader(),
+  });
+  mirror.material.transparent = true;
+  mirror.material.uniforms.strength.value = 0.38;
+  mirror.renderOrder = 1;
+  mirror.rotation.x = -Math.PI / 2;
+  mirror.position.set(0, GROUND_Y, CAR_MID_Z);
+  scene.add(mirror);
+
+  // ---- Car ----
+  const gltf = await new GLTFLoader().loadAsync(MODEL_URL);
+  const car = gltf.scene;
+  car.traverse((o) => {
+    if (!o.isMesh) return;
+    o.castShadow = true;
+    o.receiveShadow = true;
+    const m = o.material;
+    if (m.name === "Paint 1 Carmine") restyle(m, { color: 0xd8c8b2, metalness: 0.45, roughness: 0.34, clearcoat: 0.9, clearcoatRoughness: 0.12 });
+    if (m.name === "Paint 2 Carmine") restyle(m, { color: 0x8c6a4e, metalness: 0.6, roughness: 0.38 });
+    if (m.name === "Interior 3 Carmine") restyle(m, { color: 0x6a4630, roughness: 0.55 });
+    if (m.name === "Brake") restyle(m, { color: 0x5c5c5c });
+    if (m.name === "Tireside") { m.map = null; restyle(m, { color: 0x141414 }); } // drop the green tyre-brand lettering
+    if (m.name === "Signallight" && m.emissive) m.emissive.setHex(0x000000);
+  });
+  // The sample model carries Khronos logos on the plate and steering hub; a VELORÉ car shows neither.
+  ["License_Plate", "InteriorSteeringEmblem"].forEach((n) => { const o = car.getObjectByName(n); if (o) o.visible = false; });
+  scene.add(car);
+
+  // Re-parent each door onto a pivot at its hinge so one rotation opens the whole door.
+  const doors = ["L", "R"].map((side) => {
+    const door = car.getObjectByName(`BodyDoor${side}Color1`);
+    const pivot = new THREE.Object3D();
+    pivot.position.copy(HINGE[side]);
+    pivot.rotation.order = "YXZ";
+    // Pivot hangs off the glTF root (identity transform) so HINGE and the rotation axes are model coordinates;
+    // the door's own parent part has a transform of its own.
+    car.add(pivot);
+    pivot.attach(door);
+    return { pivot, out: side === "L" ? -1 : 1 };
+  });
+
+  // ---- Camera framing ----
+  // Side view: level camera on the +X side (nose points left), car spanning ~84% of the width,
+  // tyres sitting ~22% above the bottom edge. Portrait screens let the car fill the width instead.
+  const target = new THREE.Vector3();
+  function frame(state) {
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    const aspect = w / h;
+    const wide = aspect >= 1;
+    camera.aspect = aspect;
+    const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    // Centred, ~70% of the width, roof rising into the lower edge of the VELORÉ wordmark behind it
+    // (wordmark placement: .hero-wordmark in css/input.css). Portrait: car fills the width.
+    // On wide-but-short screens the width-based size would make the car too tall and hide the wordmark,
+    // so its height is capped at ~25% of the screen (car height/length ≈ 0.24).
+    const span = wide ? Math.min(0.78, 1.1 / aspect) : 0.92;
+    const groundFromBottom = wide ? (aspect < 1.5 ? 0.3 : 0.26) : 0.5; // 4:3 screens: lift car so the caption below clears the wheels
+    const visW = CAR_LEN / span;
+    const visH = visW / aspect;
+    const dist = visH / (2 * tan);
+    const lookY = GROUND_Y + (0.5 - groundFromBottom) * visH;
+
+    // Push-in toward the cabin, then a slow drift once cam passes 1.
+    const p = THREE.MathUtils.clamp(state.cam, 0, 1);
+    const e = p * p * (3 - 2 * p);
+    const drift = Math.max(0, state.cam - 1);
+    const camDist = THREE.MathUtils.lerp(dist, dist / 1.4, e) - drift * 0.3;
+    // While pushing in, the cabin drifts right so scene 2's headline (top-left) stays clear.
+    // Screen-right is -Z from this side, so aiming at +Z of the car shifts it right on screen.
+    const offX = wide ? (aspect < 1.5 ? 0.3 : 0.2) * e : 0; // 4:3: push the car further right of the cockpit text
+    const shift = offX * 2 * camDist * tan * aspect;
+    const z = THREE.MathUtils.lerp(CAR_MID_Z, 0.45, e) + shift + drift * 0.2;
+    const y = THREE.MathUtils.lerp(lookY, 0.9, e);
+    camera.position.set(camDist, y + drift * 0.04, z);
+    target.set(0, y, z);
+    camera.lookAt(target);
+    camera.updateProjectionMatrix();
+  }
+
+  function pose(state) {
+    const d = THREE.MathUtils.clamp(state.door, 0, 1);
+    doors.forEach(({ pivot, out }) => {
+      pivot.rotation.x = d * DOOR_LIFT; // positive lifts the rear edge (nose points +Z)
+      pivot.rotation.y = out * d * DOOR_OUT;
+    });
+  }
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    renderer.setPixelRatio(dpr);
+    renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+  }
+
+  let dirty = true;
+  let lastDoor = -1;
+  let lastCam = -1;
+  let shadowDoor = -1;
+  function render() {
+    if (!dirty) return;
+    dirty = false;
+    pose(V.heroState);
+    frame(V.heroState);
+    if (V.heroState.door !== shadowDoor) {
+      shadowDoor = V.heroState.door;
+      renderer.shadowMap.needsUpdate = true;
+    }
+    renderer.render(scene, camera);
+  }
+
+  resize();
+  window.addEventListener("resize", () => { resize(); dirty = true; });
+
+  // ---- Dark "Detail points" renders of the same car ----
+  function mood(dark) {
+    scene.environmentIntensity = dark ? 0.35 : 1;
+    key.intensity = dark ? 1.4 : 2.2;
+    fill.intensity = dark ? 0.12 : 0.6;
+    rim.intensity = dark ? 3.2 : 0;
+    shadowFloor.material.opacity = dark ? 0.6 : 0.32;
+    mirror.material.uniforms.strength.value = dark ? 0.22 : 0.38;
+    renderer.setClearColor(0x0b0a09, dark ? 1 : 0);
+  }
+
+  // Each shot is framed by measurement, not hand-placed: the camera looks along `dir` at the car's bounding box
+  // (raised doors included), backs off until the car spans about half the screen width (and fits the band's height), then pans so it sits just
+  // above centre: clear of the "Detail points" title and the card row. [direction from the car, door 0..1]
+  const SHOT_LIFT = 0.1; // NDC: + is up
+  const SHOTS = [
+    [[0.55, 0.5, 0.7], 1],    // 01 cabin: high front three-quarter, doors up, looking in
+    [[-0.6, 0.3, -0.75], 0],  // 02 aerodynamics: rear three-quarter
+    [[0.6, 0.25, 0.76], 0],   // 03 core: front three-quarter
+    [[1, 0.3, 0.12], 1],      // 04 craftsmanship: side on, doors up
+  ];
+
+  const shotBox = new THREE.Box3();
+  const corner = new THREE.Vector3();
+  /** Screen-space (NDC) bounds of the car's box from the current camera. */
+  function projectedBounds() {
+    camera.updateMatrixWorld();
+    const b = { x0: Infinity, x1: -Infinity, y0: Infinity, y1: -Infinity };
+    for (let i = 0; i < 8; i++) {
+      corner.set(i & 1 ? shotBox.max.x : shotBox.min.x, i & 2 ? shotBox.max.y : shotBox.min.y, i & 4 ? shotBox.max.z : shotBox.min.z).project(camera);
+      b.x0 = Math.min(b.x0, corner.x); b.x1 = Math.max(b.x1, corner.x);
+      b.y0 = Math.min(b.y0, corner.y); b.y1 = Math.max(b.y1, corner.y);
+    }
+    return b;
+  }
+
+  function frameShot(dir) {
+    const SHOT_WIDTH = camera.aspect < 1 ? 0.84 : 0.52; // share of the screen width; portrait phones need more
+    const SHOT_HEIGHT = 0.44; // share of the screen height: the free band between the title and the cards
+    shotBox.setFromObject(car);
+    const target = shotBox.getCenter(new THREE.Vector3());
+    const d = new THREE.Vector3(...dir).normalize();
+    let dist = 8;
+    for (let i = 0; i < 4; i++) {
+      camera.position.copy(target).addScaledVector(d, dist);
+      camera.lookAt(target);
+      const b = projectedBounds();
+      dist *= Math.max((b.x1 - b.x0) / 2 / SHOT_WIDTH, (b.y1 - b.y0) / 2 / SHOT_HEIGHT); // NDC spans 2
+    }
+    // Pan (camera and aim together) so the projected box is centred horizontally and lifted a little.
+    const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
+    const up = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
+    const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * dist;
+    for (let i = 0; i < 2; i++) {
+      const b = projectedBounds();
+      const pan = right.clone().multiplyScalar(((b.x0 + b.x1) / 2) * halfH * camera.aspect)
+        .addScaledVector(up, ((b.y0 + b.y1) / 2 - SHOT_LIFT) * halfH);
+      camera.position.add(pan);
+      target.add(pan);
+      camera.lookAt(target);
+    }
+  }
+
+  async function shoot([dir, door]) {
+    pose({ door });
+    renderer.shadowMap.needsUpdate = true;
+    shadowDoor = -1;
+    camera.aspect = canvas.clientWidth / canvas.clientHeight;
+    camera.fov = 32;
+    camera.updateProjectionMatrix();
+    frameShot(dir);
+    camera.updateProjectionMatrix();
+    renderer.render(scene, camera);
+    const blob = await new Promise((r) => canvas.toBlob(r, "image/jpeg", 0.9));
+    return URL.createObjectURL(blob);
+  }
+
+  // Rendered before the canvas is shown, so these frames never flash on screen.
+  mood(true);
+  const urls = [];
+  for (const s of SHOTS) urls.push(await shoot(s));
+  mood(false);
+  camera.fov = 20;
+  const detailShots = Promise.resolve(urls);
+  renderer.setAnimationLoop(render);
+
+  V.car3d = {
+    update(state) {
+      if (state) Object.assign(V.heroState, state);
+      // Re-render only when the pose actually changed: scroll fires this every tick.
+      const { door, cam } = V.heroState;
+      if (door !== lastDoor || cam !== lastCam) {
+        lastDoor = door;
+        lastCam = cam;
+        dirty = true;
+      }
+    },
+    detailShots,
+  };
+  canvas.classList.add("is-ready");
+  document.dispatchEvent(new CustomEvent("velore:car-ready"));
+}
+
+/** Black-to-transparent radial gradient, used for the contact shadow. */
+function radialTexture() {
+  const c = document.createElement("canvas");
+  c.width = c.height = 128;
+  const g = c.getContext("2d");
+  const grd = g.createRadialGradient(64, 64, 4, 64, 64, 64);
+  grd.addColorStop(0, "rgba(0,0,0,0.85)");
+  grd.addColorStop(0.55, "rgba(0,0,0,0.45)");
+  grd.addColorStop(1, "rgba(0,0,0,0)");
+  g.fillStyle = grd;
+  g.fillRect(0, 0, 128, 128);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+function restyle(mat, props) {
+  Object.entries(props).forEach(([k, v]) => {
+    if (k === "color") mat.color.setHex(v);
+    else if (k in mat) mat[k] = v;
+  });
+  mat.needsUpdate = true;
+}
+
+/** Reflector shader whose reflection fades with distance from the car instead of being a hard mirror. */
+function fadingReflectorShader() {
+  return {
+    name: "FadingReflectorShader",
+    uniforms: {
+      color: { value: null },
+      tDiffuse: { value: null },
+      textureMatrix: { value: null },
+      strength: { value: 0.4 },
+    },
+    vertexShader: /* glsl */ `
+      uniform mat4 textureMatrix;
+      varying vec4 vUv;
+      varying vec2 vLocal;
+      #include <common>
+      #include <logdepthbuf_pars_vertex>
+      void main() {
+        vUv = textureMatrix * vec4(position, 1.0);
+        vLocal = position.xy;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        #include <logdepthbuf_vertex>
+      }`,
+    fragmentShader: /* glsl */ `
+      uniform sampler2D tDiffuse;
+      uniform float strength;
+      varying vec4 vUv;
+      varying vec2 vLocal;
+      #include <logdepthbuf_pars_fragment>
+      void main() {
+        #include <logdepthbuf_fragment>
+        vec4 base = texture2DProj(tDiffuse, vUv);
+        // Local x = car width, local y = car length (plane is rotated flat). Strongest under the car.
+        float fade = 1.0 - smoothstep(0.1, 1.0, length(vLocal / vec2(3.0, 4.4)));
+        gl_FragColor = vec4(base.rgb, base.a * strength * fade);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`,
+  };
+}
