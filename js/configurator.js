@@ -2,7 +2,7 @@
  * VELORÉ — Configurator section (#configurator).
  *
  * The picture is a live still of the hero's 3D car: js/car3d.js renderStill(view, overrides) repaints
- * the model's own materials, renders one frame and hands back a PNG. So paint, wheel finish and leather
+ * the model's own materials, renders one frame and hands back a JPEG of the car in a dark studio. So paint, wheel finish and leather
  * are real changes to the car, not filters. Stills are cached per combination.
  *
  * Everything flows through one state object and one update(): pick → state → controls, labels,
@@ -167,7 +167,7 @@
           stage.classList.remove("is-busy", "is-empty");
           next.alt = `${VEHICLE} in ${label("paint")}, ${view() === "interior" ? `${label("interior")} cabin seen through the open door` : `${label("wheels")} wheels, front three-quarter view`}`;
           imgs[front].alt = "";
-          // The stills are transparent PNGs, so the previous one must fade out too, or it shows through.
+          // Fade the previous still out as the next fades in, so the two never stack.
           const prev = imgs[front];
           if (gsap && !reduced) {
             gsap.killTweensOf(imgs);
@@ -192,7 +192,7 @@
       stage.classList.remove("is-busy", "is-empty");
       stage.classList.add("is-fallback");
       imgs[front].src = "./assets/images/velore-gt-featured.jpg";
-      imgs[front].alt = `${VEHICLE} in a pale gallery`;
+      imgs[front].alt = `${VEHICLE} in a dark studio`;
       imgs[front].style.opacity = 1;
       imgs[front].style.visibility = "visible";
       root.querySelector(".cfg-note").textContent = "Live preview unavailable on this device. Your selections are still kept in the summary below.";

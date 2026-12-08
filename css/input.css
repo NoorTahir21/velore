@@ -14,8 +14,8 @@
   }
 
   html {
-    background-color: #FAF9F6;
-    color: #111114;
+    background-color: #0B0B0D;
+    color: #F5F3EE;
     font-family: "Space Mono", ui-monospace, monospace;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -23,20 +23,20 @@
   }
 
   body {
-    background-color: #FAF9F6;
-    color: #111114;
+    background-color: #0B0B0D;
+    color: #F5F3EE;
     overflow-x: clip; /* not hidden: hidden makes body a scroll container and breaks position: sticky */
     selection-background-color: #C9B89D;
   }
 
   html {
     touch-action: manipulation;
-    -webkit-tap-highlight-color: rgba(217, 43, 43, 0.12);
+    -webkit-tap-highlight-color: rgba(240, 90, 95, 0.15);
   }
 
   /* Keyboard focus: one visible ring everywhere (mouse clicks do not show it) */
   :focus-visible {
-    outline: 2px solid #d92b2b;
+    outline: 2px solid #f05a5f;
     outline-offset: 3px;
   }
 
@@ -46,8 +46,8 @@
   }
 
   ::selection {
-    background-color: rgba(217, 43, 43, 0.18);
-    color: #111114;
+    background-color: rgba(240, 90, 95, 0.3);
+    color: #F5F3EE;
   }
 }
 
@@ -83,8 +83,8 @@
   z-index: 100;
   padding: 0.7rem 1rem;
   border-radius: 4px;
-  background: #111114;
-  color: #faf9f6;
+  background: #f5f3ee;
+  color: #111114;
   font-size: 13px;
   font-weight: 700;
   transform: translateY(-200%);
@@ -136,7 +136,7 @@ html.lenis body {
   pointer-events: none;
   z-index: 90;
   opacity: 0.028;
-  background-image: radial-gradient(rgba(17, 17, 20, 0.6) 0.5px, transparent 0.5px);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.7) 0.5px, transparent 0.5px);
   background-size: 3px 3px;
 }
 
@@ -210,18 +210,19 @@ html.lenis body {
 }
 
 .site-header.is-light.is-hero-dark .header-cta,
-.site-header.is-light.is-hero-dark .header-cta {
+.site-header.is-light.is-hero-dark .header-cta,
+.site-header.is-dark .header-cta {
   background-color: #F5F3EE;
   color: #111114;
 }
 
-/* Below the hero: frosted paper bar, ink text (class name kept for navigation.js) */
+/* Below the hero: frosted dark bar, light text */
 .site-header.is-dark {
-  color: #111114;
-  background-color: rgba(250, 249, 246, 0.82);
+  color: #F5F3EE;
+  background-color: rgba(11, 11, 13, 0.82);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-color: rgba(17, 17, 20, 0.08);
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
 /* Underline link hover */
@@ -307,7 +308,7 @@ html.lenis body {
   font-size: 11px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #d92b2b;
+  color: #f05a5f;
 }
 
 .section-label-dot {
@@ -333,8 +334,8 @@ html.lenis body {
 }
 
 .btn-solid {
-  background: #111114;
-  color: #faf9f6;
+  background: #f5f3ee;
+  color: #111114;
 }
 
 .btn-solid:hover {
@@ -342,17 +343,17 @@ html.lenis body {
 }
 
 .btn-ghost {
-  border: 1px solid rgba(17, 17, 20, 0.25);
-  color: #111114;
+  border: 1px solid rgba(245, 243, 238, 0.25);
+  color: #f5f3ee;
 }
 
 .btn-ghost:hover {
-  border-color: #111114;
+  border-color: #f5f3ee;
 }
 
 .btn-light {
-  background: #111114;
-  color: #faf9f6;
+  background: #f5f3ee;
+  color: #111114;
   padding: 1.1rem 1.8rem;
   font-size: 14px;
 }
@@ -375,14 +376,14 @@ html.lenis body {
   position: absolute;
   inset: 0 0 auto 0;
   height: 1px;
-  background: rgba(17, 17, 20, 0.14);
+  background: rgba(245, 243, 238, 0.14);
   transform-origin: left center;
 }
 
 .metric-index {
   font-family: "Space Mono", ui-monospace, monospace;
   font-size: 11px;
-  color: #d92b2b;
+  color: #f05a5f;
 }
 
 .metric-value {
@@ -390,21 +391,21 @@ html.lenis body {
   font-weight: 700;
   font-size: clamp(2.25rem, 5vw, 4.75rem);
   line-height: 1;
-  color: #111114;
+  color: #f5f3ee;
   font-variant-numeric: tabular-nums;
 }
 
 .metric-unit {
   margin-left: 0.5rem;
   font-size: 0.3em;
-  color: #d92b2b;
+  color: #f05a5f;
 }
 
 .metric-label {
   grid-column: 2;
   margin-top: 0.75rem;
   font-size: 14px;
-  color: #5e5e68;
+  color: #a3a3ad;
 }
 
 @media (min-width: 768px) {
@@ -425,7 +426,7 @@ html.lenis body {
 /* Electric innovation */
 .innov-item {
   padding: 2.5rem 0;
-  border-top: 1px solid rgba(17, 17, 20, 0.1);
+  border-top: 1px solid rgba(245, 243, 238, 0.1);
 }
 
 .innov-head {
@@ -439,17 +440,17 @@ html.lenis body {
 }
 
 .innov-index {
-  color: #d92b2b;
+  color: #f05a5f;
 }
 
 .innov-tag {
-  color: #5e5e68;
+  color: #a3a3ad;
 }
 
 .innov-bar {
   flex: 1;
   height: 1px;
-  background: rgba(17, 17, 20, 0.12);
+  background: rgba(245, 243, 238, 0.12);
   overflow: hidden;
 }
 
@@ -479,7 +480,7 @@ html.lenis body {
   top: 12vh;
   height: 76vh;
   overflow: hidden;
-  background: #f0ede8;
+  background: #131317;
 }
 
 .innov-img {
@@ -505,7 +506,7 @@ html.lenis body {
   font-family: "Space Mono", ui-monospace, monospace;
   font-size: 11px;
   letter-spacing: 0.2em;
-  color: rgba(17, 17, 20, 0.75);
+  color: rgba(245, 243, 238, 0.75);
 }
 
 @media (min-width: 1024px) {
@@ -530,7 +531,7 @@ html.lenis body {
   position: relative;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: #f0ede8;
+  background: #131317;
 }
 
 .model-media img {
@@ -559,7 +560,7 @@ html.lenis body {
   font-size: 11px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #d92b2b;
+  color: #f05a5f;
 }
 
 .model-name {
@@ -567,12 +568,12 @@ html.lenis body {
   font-weight: 700;
   font-size: clamp(1.8rem, 3.2vw, 2.8rem);
   line-height: 1;
-  color: #111114;
+  color: #f5f3ee;
 }
 
 .model-line {
   font-size: 15px;
-  color: #5e5e68;
+  color: #a3a3ad;
 }
 
 .model-actions {
@@ -586,13 +587,13 @@ html.lenis body {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  border-bottom: 1px solid rgba(17, 17, 20, 0.35);
+  border-bottom: 1px solid rgba(245, 243, 238, 0.35);
   padding-bottom: 0.35rem;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #111114;
+  color: #f5f3ee;
   transition: border-color 0.3s;
 }
 
@@ -601,7 +602,7 @@ html.lenis body {
 }
 
 .model-link:hover {
-  border-color: #d92b2b;
+  border-color: #f05a5f;
 }
 
 .model-link:hover span {
@@ -613,12 +614,12 @@ html.lenis body {
   font-size: 11px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #5e5e68;
+  color: #a3a3ad;
   transition: color 0.3s;
 }
 
 .model-specs:hover {
-  color: #111114;
+  color: #f5f3ee;
 }
 
 /* ===== Configurator (js/configurator.js) ===== */
@@ -626,6 +627,9 @@ html.lenis body {
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 42%, rgba(255, 255, 255, 0.07), transparent 70%),
+    linear-gradient(180deg, #1b1b1f 0%, #121215 62%, #08080a 100%);
 }
 
 .cfg-img {
@@ -645,7 +649,7 @@ html.lenis body {
   width: 6rem;
   height: 1px;
   overflow: hidden;
-  background: rgba(17, 17, 20, 0.1);
+  background: rgba(245, 243, 238, 0.1);
   transform: translateX(-50%);
   opacity: 0;
   transition: opacity 0.3s ease;
@@ -655,7 +659,7 @@ html.lenis body {
   display: block;
   width: 33%;
   height: 100%;
-  background: rgba(17, 17, 20, 0.45);
+  background: rgba(245, 243, 238, 0.45);
   animation: hero-loader 1.4s ease-in-out infinite;
 }
 
@@ -675,10 +679,10 @@ html.lenis body {
   font-size: 11px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(17, 17, 20, 0.75);
+  color: rgba(245, 243, 238, 0.75);
   padding: 0.45rem 0.7rem;
   border-radius: 3px;
-  background: rgba(250, 249, 246, 0.82);
+  background: rgba(11, 11, 13, 0.82);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
@@ -699,7 +703,7 @@ html.lenis body {
 .cfg-tabs {
   display: flex;
   gap: 1.75rem;
-  border-bottom: 1px solid rgba(17, 17, 20, 0.12);
+  border-bottom: 1px solid rgba(245, 243, 238, 0.12);
 }
 
 .cfg-tabs button {
@@ -709,7 +713,7 @@ html.lenis body {
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #5e5e68;
+  color: #a3a3ad;
   transition: color 0.3s;
 }
 
@@ -727,7 +731,7 @@ html.lenis body {
 }
 
 .cfg-tabs button[aria-selected="true"] {
-  color: #111114;
+  color: #f5f3ee;
 }
 
 .cfg-tabs button[aria-selected="true"]::after {
@@ -735,7 +739,7 @@ html.lenis body {
 }
 
 .cfg-tabs button:hover {
-  color: #111114;
+  color: #f5f3ee;
 }
 
 .cfg-pane {
@@ -752,14 +756,14 @@ html.lenis body {
   font-size: 11px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #5e5e68;
+  color: #a3a3ad;
 }
 
 .cfg-choice strong {
   font-size: 13px;
   letter-spacing: 0.04em;
   text-transform: none;
-  color: #111114;
+  color: #f5f3ee;
 }
 
 .cfg-swatches {
@@ -778,7 +782,7 @@ html.lenis body {
   width: 46px;
   height: 46px;
   border-radius: 9999px;
-  box-shadow: 0 0 0 1px rgba(17, 17, 20, 0.12);
+  box-shadow: 0 0 0 1px rgba(245, 243, 238, 0.12);
   transition: box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -789,7 +793,7 @@ html.lenis body {
   /* soft highlight so the swatch reads as paint, not a flat dot */
   background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, 0.25)) !important;
   background-blend-mode: soft-light;
-  box-shadow: inset 0 0 0 1px rgba(17, 17, 20, 0.22); /* keeps Glacier White visible on the light panel */
+  box-shadow: inset 0 0 0 1px rgba(245, 243, 238, 0.22); /* keeps Glacier White visible on the light panel */
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -798,7 +802,7 @@ html.lenis body {
 }
 
 .cfg-swatch.is-active {
-  box-shadow: 0 0 0 1.5px #111114;
+  box-shadow: 0 0 0 1.5px #f5f3ee;
 }
 
 .cfg-rows {
@@ -811,7 +815,7 @@ html.lenis body {
   align-items: center;
   column-gap: 0.9rem;
   padding: 0.8rem 0;
-  border-top: 1px solid rgba(17, 17, 20, 0.08);
+  border-top: 1px solid rgba(245, 243, 238, 0.08);
   text-align: left;
   opacity: 0.55;
   transition: opacity 0.3s;
@@ -831,27 +835,27 @@ html.lenis body {
   width: 22px;
   height: 22px;
   border-radius: 9999px;
-  box-shadow: inset 0 0 0 1px rgba(17, 17, 20, 0.15);
+  box-shadow: inset 0 0 0 1px rgba(245, 243, 238, 0.15);
 }
 
 .cfg-row.is-active .cfg-dot {
-  box-shadow: inset 0 0 0 1px rgba(17, 17, 20, 0.15), 0 0 0 3px #f0ede8, 0 0 0 4.5px #111114;
+  box-shadow: inset 0 0 0 1px rgba(245, 243, 238, 0.15), 0 0 0 3px #131317, 0 0 0 4.5px #f5f3ee;
 }
 
 .cfg-row-name {
   font-family: "Orbitron", sans-serif;
   font-weight: 700;
   font-size: 14px;
-  color: #111114;
+  color: #f5f3ee;
 }
 
 .cfg-row-note {
   font-size: 12px;
-  color: #5e5e68;
+  color: #a3a3ad;
 }
 
 .cfg-summary {
-  border-top: 1px solid rgba(17, 17, 20, 0.12);
+  border-top: 1px solid rgba(245, 243, 238, 0.12);
 }
 
 .cfg-summary div {
@@ -859,7 +863,7 @@ html.lenis body {
   justify-content: space-between;
   gap: 1rem;
   padding: 0.7rem 0;
-  border-bottom: 1px solid rgba(17, 17, 20, 0.08);
+  border-bottom: 1px solid rgba(245, 243, 238, 0.08);
   font-size: 12.5px;
 }
 
@@ -867,12 +871,12 @@ html.lenis body {
   font-size: 11px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #5e5e68;
+  color: #a3a3ad;
 }
 
 .cfg-summary dd {
   text-align: right;
-  color: #111114;
+  color: #f5f3ee;
 }
 
 /* Custom subtle scrollbar */
@@ -881,11 +885,11 @@ html.lenis body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #FAF9F6;
+  background: #0B0B0D;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #CFCBC4;
+  background: #2A2A32;
   border-radius: 3px;
 }
 

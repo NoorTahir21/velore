@@ -9,14 +9,15 @@ module.exports = {
         charcoal: "#1C1C22",
         studio: "#DFDCD7",
         "warm-white": "#F5F3EE",
-        ink: "#111114",
+        ink: "#F5F3EE", // primary text outside the hero
         silver: "#9E9EA8",
         champagne: "#C9B89D",
-        "electric-red": "#D92B2B",
-        // Light theme (sections after the hero)
-        paper: "#FAF9F6",
-        mist: "#F0EDE8",
-        slate: "#5E5E68",
+        "electric-red": "#F05A5F", // brighter red: 4.5:1+ for small text on dark
+        // Site theme (everything outside the hero studio): dark surfaces, light text
+        paper: "#0B0B0D", // page background
+        mist: "#131317", // alternate section background
+        slate: "#A3A3AD", // secondary text
+        carbon: "#111114", // dark ink used inside the light hero studio
       },
       fontFamily: {
         display: ['"Orbitron"', '"Space Mono"', "sans-serif"],

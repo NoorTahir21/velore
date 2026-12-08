@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#FAF9F6" />
-  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#0B0B0D" />
+  <meta name="color-scheme" content="dark" />
   <title>VELORÉ — The Art of Electric Performance</title>
   <meta
     name="description"
@@ -198,7 +198,7 @@
          Scene 3: ink-blob dissolve into dark renders of the same car, "Detail points" + 4 cards
          3D car: js/car3d.js (Three.js). Scroll choreography: js/hero.js.
          ========================================================= -->
-    <section id="hero" class="relative h-[100svh] min-h-[560px] w-full overflow-hidden bg-studio text-ink">
+    <section id="hero" class="relative h-[100svh] min-h-[560px] w-full overflow-hidden bg-studio text-carbon">
 
       <!-- Scene 1 + 2: studio wall and floor (CSS) behind the transparent 3D canvas -->
       <div id="hero-s1-media" class="hero-studio absolute inset-0 z-0 overflow-hidden">
@@ -210,15 +210,15 @@
           class="invisible absolute inset-0 h-full w-full object-cover object-[50%_62%]"
         />
         <!-- Giant wordmark sits BEHIND the transparent car canvas, so the car covers its lower edge -->
-        <h1 class="hero-title hero-wordmark font-display pointer-events-none absolute inset-x-0 text-center text-ink">VELORÉ</h1>
+        <h1 class="hero-title hero-wordmark font-display pointer-events-none absolute inset-x-0 text-center text-carbon">VELORÉ</h1>
         <canvas
           id="hero-car-canvas"
           class="hero-car-canvas absolute inset-0 h-full w-full"
           role="img"
           aria-label="VELORÉ GT concept, side profile, in a pale studio; its doors rise as you scroll"
         ></canvas>
-        <div class="hero-loader pointer-events-none absolute left-1/2 top-[62%] h-px w-24 -translate-x-1/2 overflow-hidden bg-ink/10" aria-hidden="true">
-          <span class="block h-full w-1/3 bg-ink/40"></span>
+        <div class="hero-loader pointer-events-none absolute left-1/2 top-[62%] h-px w-24 -translate-x-1/2 overflow-hidden bg-carbon/10" aria-hidden="true">
+          <span class="block h-full w-1/3 bg-carbon/40"></span>
         </div>
       </div>
 
@@ -243,12 +243,12 @@
             <span class="block">The Silence</span>
           </h2>
           <div class="hero-s2-body pointer-events-auto mt-6 max-w-[330px]">
-            <p class="hidden text-[13px] leading-[1.55] text-ink/75 sm:block lg:text-[16px]">
+            <p class="hidden text-[13px] leading-[1.55] text-carbon/75 sm:block lg:text-[16px]">
               Step through the canopy into a cabin shaped around the driver: a single sweep of glass, hand-stitched leather, and nothing you do not need.
             </p>
             <button type="button" data-open-enquiry="VELORÉ GT" class="group inline-flex items-stretch gap-1 sm:mt-5">
-              <span class="inline-flex items-center rounded-[4px] bg-ink px-5 py-3 text-[13px] font-medium text-warm-white transition-colors duration-300 group-hover:bg-[#2a2a30]">Request a private viewing</span>
-              <span class="inline-flex w-[44px] items-center justify-center rounded-[4px] bg-ink text-warm-white transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+              <span class="inline-flex items-center rounded-[4px] bg-carbon px-5 py-3 text-[13px] font-medium text-warm-white transition-colors duration-300 group-hover:bg-[#2a2a30]">Request a private viewing</span>
+              <span class="inline-flex w-[44px] items-center justify-center rounded-[4px] bg-carbon text-warm-white transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
             </button>
           </div>
         </div>
@@ -356,7 +356,7 @@
         <div class="relative mt-12 aspect-[16/10] w-full overflow-hidden bg-paper md:mt-16 md:aspect-[21/9]" data-anim="clip">
           <img width="2400" height="1200"
             src="./assets/images/velore-gt-featured.jpg"
-            alt="VELORÉ GT in red, front three-quarter view in a pale studio"
+            alt="VELORÉ GT in red, front three-quarter view in a dark studio"
             class="absolute left-0 top-[-8%] h-[116%] w-full object-cover object-center"
             data-parallax="6"
             loading="lazy"
@@ -527,7 +527,7 @@
               <p class="mt-5 max-w-[440px] text-[15px] leading-[1.75] text-slate">
                 A 900V structural pack forms part of the chassis: lower, stiffer, and back to 80% in the time it takes to order a coffee.
               </p>
-              <img width="1600" height="1200" src="./assets/images/velore-energy.jpg" alt="VELORÉ GT sill, where the structural battery pack sits" class="innov-inline" loading="lazy" />
+              <img width="1600" height="1500" src="./assets/images/velore-energy.jpg" alt="VELORÉ GT in Titanium Silver, low side view along the sill where the structural battery pack sits" class="innov-inline" loading="lazy" />
             </article>
             <article class="innov-item" data-innov="2">
               <div class="innov-head">
@@ -539,15 +539,15 @@
               <p class="mt-5 max-w-[440px] text-[15px] leading-[1.75] text-slate">
                 Air is guided over, under and through the body, so the car stays planted at speed without a fixed wing.
               </p>
-              <img width="1600" height="1200" src="./assets/images/velore-aero.jpg" alt="VELORÉ GT tail and rear diffuser from a low angle" class="innov-inline" loading="lazy" />
+              <img width="1600" height="1500" src="./assets/images/velore-aero.jpg" alt="VELORÉ GT in Glacier White, low rear three-quarter view of the tail and diffuser" class="innov-inline" loading="lazy" />
             </article>
           </div>
 
           <div class="hidden lg:col-span-7 lg:block">
             <div class="innov-frame">
               <img width="1376" height="768" src="./assets/images/velore-cockpit.jpg" alt="" class="innov-img is-active" loading="lazy" />
-              <img width="1600" height="1200" src="./assets/images/velore-energy.jpg" alt="" class="innov-img" loading="lazy" />
-              <img width="1600" height="1200" src="./assets/images/velore-aero.jpg" alt="" class="innov-img" loading="lazy" />
+              <img width="1600" height="1500" src="./assets/images/velore-energy.jpg" alt="" class="innov-img" loading="lazy" />
+              <img width="1600" height="1500" src="./assets/images/velore-aero.jpg" alt="" class="innov-img" loading="lazy" />
               <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-mist/60 via-transparent to-transparent"></div>
               <p class="innov-readout" aria-hidden="true"><span class="innov-readout-num">01</span> / 03</p>
             </div>
@@ -666,7 +666,7 @@
         <div class="mt-12 grid gap-10 md:mt-16 lg:grid-cols-12 lg:gap-14">
           <!-- Stage -->
           <div class="lg:col-span-8" data-anim="fade">
-            <div class="cfg-stage hero-studio" aria-live="polite">
+            <div class="cfg-stage" aria-live="polite">
               <img class="cfg-img" alt="" />
               <img class="cfg-img" alt="" />
               <div class="cfg-loader" aria-hidden="true"><span></span></div>
@@ -858,7 +858,7 @@
     class="enquiry-modal fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
   >
     <!-- Backdrop -->
-    <div id="enquiry-backdrop" class="absolute inset-0 bg-ink/35 opacity-0 backdrop-blur-md"></div>
+    <div id="enquiry-backdrop" class="absolute inset-0 bg-black/75 opacity-0 backdrop-blur-md"></div>
 
     <!-- Modal Panel -->
     <div
@@ -1044,7 +1044,7 @@
     aria-labelledby="spec-drawer-title"
     class="enquiry-modal fixed inset-0 z-50 flex items-center justify-end p-0 sm:p-5"
   >
-    <div id="spec-backdrop" class="absolute inset-0 bg-ink/35 opacity-0 backdrop-blur-md"></div>
+    <div id="spec-backdrop" class="absolute inset-0 bg-black/75 opacity-0 backdrop-blur-md"></div>
     <div
       id="spec-panel"
       data-lenis-prevent

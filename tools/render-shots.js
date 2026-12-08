@@ -4,23 +4,23 @@
  *   1. paste this whole file, press Enter
  *   2. await __save("gt-featured", 2400, 1200)   // downloads velore-gt-featured.jpg
  * Sizes used on the site: gt-featured / gt-rear 2400x1200, gt-profile 2400x1350, gt-wheel 1600x1600,
- * gt-card / one-card / velore-x / velore-s / velore-energy / velore-aero / velore-side 1600x1200.
+ * gt-card / one-card / velore-x / velore-s / velore-side 1600x1200, velore-energy / velore-aero 1600x1500.
  * Save into assets/images/ (gt-* and one-card get a "velore-" prefix; the velore-* names are used as-is).
  * cfg: [paint, wheels, interior] ids from OPTIONS in js/configurator.js; null keeps the hero's red GT.
  */
 // Shared by the preview and final render steps. Each shot: view, paint/wheels/interior ids, background.
 window.__SHOTS = {
-  "gt-featured":   { view: { pos: [9.1, 2.0, 10.75], look: [0, 0.6, 0.45], door: 0, fov: 18 }, cfg: null, bg: "light" },
-  "gt-profile":    { view: { pos: [11.5, 0.95, 0.24], look: [0, 0.6, 0.24], door: 0, fov: 16 }, cfg: null, bg: "light" },
-  "gt-wheel":      { view: { pos: [3.4, 0.55, 3.1], look: [0.9, 0.42, 1.45], door: 0, fov: 26 }, cfg: null, bg: "light" },
-  "gt-rear":       { view: { pos: [-8.6, 1.5, -9.6], look: [0, 0.6, 0.1], door: 0, fov: 13 }, cfg: null, bg: "light" },
+  "gt-featured":   { view: { pos: [9.1, 2.0, 10.75], look: [0, 0.6, 0.45], door: 0, fov: 18 }, cfg: null, bg: "dark" },
+  "gt-profile":    { view: { pos: [11.5, 0.95, 0.24], look: [0, 0.6, 0.24], door: 0, fov: 16 }, cfg: null, bg: "dark" },
+  "gt-wheel":      { view: { pos: [3.4, 0.55, 3.1], look: [0.9, 0.42, 1.45], door: 0, fov: 26 }, cfg: null, bg: "dark" },
+  "gt-rear":       { view: { pos: [-8.6, 1.5, -9.6], look: [0, 0.6, 0.1], door: 0, fov: 13 }, cfg: null, bg: "dark" },
   "gt-card":       { view: { pos: [9.1, 1.6, 10.75], look: [0, 0.6, 0.45], door: 0, fov: 13.5 }, cfg: null, bg: "dark" },
   "one-card":      { view: { pos: [-9.1, 2.1, 10.75], look: [0, 0.6, 0.45], door: 0, fov: 13.5 }, cfg: ["midnight", "sport", "obsidian"], bg: "dark" },
   "velore-x":      { view: { pos: [-7.6, 1.7, -10.6], look: [0, 0.55, 0.1], door: 0, fov: 15 }, cfg: ["obsidian", "performance", "obsidian"], bg: "dark" },
   "velore-s":      { view: { pos: [9.1, 2.1, 10.75], look: [0, 0.85, 0.5], door: 1, fov: 14.5 }, cfg: ["titanium", "aero", "ivory"], bg: "dark" },
-  "velore-energy": { view: { pos: [4.2, 0.4, 0.3], look: [0.95, 0.32, 0.3], door: 0, fov: 34 }, cfg: ["titanium", "aero", "obsidian"], bg: "light" },
-  "velore-aero":   { view: { pos: [-2.6, 0.62, -4.4], look: [0, 0.7, -1.2], door: 0, fov: 36 }, cfg: ["glacier", "aero", "ivory"], bg: "light" },
-  "velore-side":   { view: { pos: [9.5, 0.85, 0.24], look: [0, 0.62, 0.24], door: 0, fov: 23 }, cfg: ["glacier", "aero", "ivory"], bg: "light" },
+  "velore-energy": { view: { pos: [7.4, 0.55, 3.6], look: [0, 0.5, 0.2], door: 0, fov: 39 }, cfg: ["titanium", "aero", "obsidian"], bg: "dark" },
+  "velore-aero":   { view: { pos: [-5.6, 0.7, -7.0], look: [0, 0.6, -0.5], door: 0, fov: 31 }, cfg: ["glacier", "aero", "ivory"], bg: "dark" },
+  "velore-side":   { view: { pos: [9.5, 0.85, 0.24], look: [0, 0.62, 0.24], door: 0, fov: 23 }, cfg: ["glacier", "aero", "ivory"], bg: "dark" },
 };
 window.__render = async (name, w, h) => {
   const s = window.__SHOTS[name], O = VELORE.Configurator.OPTIONS;

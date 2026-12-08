@@ -3,7 +3,7 @@
  * Renders the concept car into #hero-car-canvas and exposes window.VELORE.car3d:
  *   update({ door, cam })  door 0..1 = closed..open, cam 0..1+ = side view..cabin push-in (>1 keeps drifting)
  *   detailShots            Promise<string[]> of 4 dark studio renders (object URLs) for the "Detail points" scene
- *   renderStill(view, overrides)  Promise<string> PNG object URL of the "exterior" or "interior" view with
+ *   renderStill(view, overrides)  Promise<string> JPEG object URL (car in a dark studio) of the "exterior" or "interior" view with
  *                          material overrides ({ "Paint 1 Carmine": { color: 0x... } }); used by js/configurator.js
  * hero.js drives it through window.VELORE.heroState, so it works whether this loads before or after hero.js.
  *
@@ -287,6 +287,47 @@ async function init() {
       });
     }
   }
+  // Dark photo studio around the car, shown only in the stills so the hero is untouched:
+  // a pool of light on the floor (the real shadow and reflection layers sit on top of it) and a back wall
+  // lit just above the horizon, like a cyclorama. Colours bypass tone mapping so floor and wall meet exactly.
+  const FLOOR_FAR = "#0e0e10";
+  function gradientTexture(w, h, radial, stops) {
+    const c = document.createElement("canvas");
+    c.width = w;
+    c.height = h;
+    const g = c.getContext("2d");
+    const grd = radial ? g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2) : g.createLinearGradient(0, 0, 0, h);
+    stops.forEach(([o, col]) => grd.addColorStop(o, col));
+    g.fillStyle = grd;
+    g.fillRect(0, 0, w, h);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  }
+  const stage = new THREE.Group();
+  const stageFloor = new THREE.Mesh(
+    new THREE.CircleGeometry(8.5, 96),
+    new THREE.MeshBasicMaterial({
+      toneMapped: false,
+      map: gradientTexture(512, 512, true, [[0, "#303036"], [0.3, "#222227"], [0.6, "#151518"], [0.85, "#101012"], [1, FLOOR_FAR]]),
+    })
+  );
+  stageFloor.rotation.x = -Math.PI / 2;
+  stageFloor.scale.set(1, 1.4, 1); // longer along the car
+  stageFloor.position.set(0, GROUND_Y - 0.003, CAR_MID_Z); // under the reflection and shadow layers
+  // Sphere v runs bottom to top: canvas row 0 is the zenith, row 256 the horizon.
+  const stageWall = new THREE.Mesh(
+    new THREE.SphereGeometry(80, 64, 32),
+    new THREE.MeshBasicMaterial({
+      toneMapped: false,
+      side: THREE.BackSide,
+      map: gradientTexture(4, 512, false, [[0, "#050506"], [0.33, "#08080a"], [0.45, "#111114"], [0.497, "#1d1d22"], [0.5, FLOOR_FAR], [1, FLOOR_FAR]]),
+    })
+  );
+  stage.add(stageFloor, stageWall);
+  stage.visible = false;
+  scene.add(stage);
+
   let queue = Promise.resolve();
   function renderStill(view, overrides = {}) {
     const run = async () => {
@@ -315,10 +356,16 @@ async function init() {
         camera.position.set(...shot.pos);
         camera.lookAt(...shot.look);
         camera.updateProjectionMatrix();
+        stage.visible = true;
+        shadowFloor.material.opacity = 0.55; // on the dark floor the shadow needs more weight to ground the car
+        contact.material.opacity = 0.95;
         renderer.render(scene, camera);
-        const blob = await new Promise((r) => canvas.toBlob(r, "image/png"));
+        const blob = await new Promise((r) => canvas.toBlob(r, "image/jpeg", 0.92));
         return URL.createObjectURL(blob);
       } finally {
+        stage.visible = false;
+        shadowFloor.material.opacity = 0.32;
+        contact.material.opacity = 0.75;
         saved.reverse().forEach(([m, k, v, ...rest]) => {
           if (m === "env") {
             scene.environment = k;
