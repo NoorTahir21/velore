@@ -207,66 +207,22 @@ async function init() {
     renderer.setClearColor(0x0b0a09, dark ? 1 : 0);
   }
 
-  // Each shot is framed by measurement, not hand-placed: the camera looks along `dir` at the car's bounding box
-  // (raised doors included), backs off until the car spans about half the screen width (and fits the band's height), then pans so it sits just
-  // above centre: clear of the "Detail points" title and the card row. [direction from the car, door 0..1]
-  const SHOT_LIFT = 0.1; // NDC: + is up
   const SHOTS = [
-    [[0.55, 0.5, 0.7], 1],    // 01 cabin: high front three-quarter, doors up, looking in
-    [[-0.6, 0.3, -0.75], 0],  // 02 aerodynamics: rear three-quarter
-    [[0.6, 0.25, 0.76], 0],   // 03 core: front three-quarter
-    [[1, 0.3, 0.12], 1],      // 04 craftsmanship: side on, doors up
+    // [camera position, look-at, door 0..1]
+    [[0.55, 0.95, 0.35], [0, 0.72, 1.35], 1],   // 01 cabin: over the seat toward yoke and dash
+    [[-2.8, 0.7, -4.0], [0, 0.55, 0.0], 0],     // 02 aerodynamics: low rear three-quarter
+    [[2.5, 0.5, 4.1], [0, 0.55, 0.9], 0],       // 03 core: low front three-quarter
+    [[2.6, 1.05, 0.9], [0.2, 0.62, -0.2], 1],   // 04 craftsmanship: seats through the open door
   ];
 
-  const shotBox = new THREE.Box3();
-  const corner = new THREE.Vector3();
-  /** Screen-space (NDC) bounds of the car's box from the current camera. */
-  function projectedBounds() {
-    camera.updateMatrixWorld();
-    const b = { x0: Infinity, x1: -Infinity, y0: Infinity, y1: -Infinity };
-    for (let i = 0; i < 8; i++) {
-      corner.set(i & 1 ? shotBox.max.x : shotBox.min.x, i & 2 ? shotBox.max.y : shotBox.min.y, i & 4 ? shotBox.max.z : shotBox.min.z).project(camera);
-      b.x0 = Math.min(b.x0, corner.x); b.x1 = Math.max(b.x1, corner.x);
-      b.y0 = Math.min(b.y0, corner.y); b.y1 = Math.max(b.y1, corner.y);
-    }
-    return b;
-  }
-
-  function frameShot(dir) {
-    const SHOT_WIDTH = camera.aspect < 1 ? 0.84 : 0.52; // share of the screen width; portrait phones need more
-    const SHOT_HEIGHT = 0.44; // share of the screen height: the free band between the title and the cards
-    shotBox.setFromObject(car);
-    const target = shotBox.getCenter(new THREE.Vector3());
-    const d = new THREE.Vector3(...dir).normalize();
-    let dist = 8;
-    for (let i = 0; i < 4; i++) {
-      camera.position.copy(target).addScaledVector(d, dist);
-      camera.lookAt(target);
-      const b = projectedBounds();
-      dist *= Math.max((b.x1 - b.x0) / 2 / SHOT_WIDTH, (b.y1 - b.y0) / 2 / SHOT_HEIGHT); // NDC spans 2
-    }
-    // Pan (camera and aim together) so the projected box is centred horizontally and lifted a little.
-    const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
-    const up = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
-    const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * dist;
-    for (let i = 0; i < 2; i++) {
-      const b = projectedBounds();
-      const pan = right.clone().multiplyScalar(((b.x0 + b.x1) / 2) * halfH * camera.aspect)
-        .addScaledVector(up, ((b.y0 + b.y1) / 2 - SHOT_LIFT) * halfH);
-      camera.position.add(pan);
-      target.add(pan);
-      camera.lookAt(target);
-    }
-  }
-
-  async function shoot([dir, door]) {
+  async function shoot([pos, look, door]) {
     pose({ door });
     renderer.shadowMap.needsUpdate = true;
     shadowDoor = -1;
     camera.aspect = canvas.clientWidth / canvas.clientHeight;
     camera.fov = 32;
-    camera.updateProjectionMatrix();
-    frameShot(dir);
+    camera.position.set(...pos);
+    camera.lookAt(...look);
     camera.updateProjectionMatrix();
     renderer.render(scene, camera);
     const blob = await new Promise((r) => canvas.toBlob(r, "image/jpeg", 0.9));
