@@ -1,4 +1,4 @@
-# VELORÉ — The Art of Electric Performance (Homepage Stage 1)
+# Tesla — Unofficial Design Concept (Homepage Stage 1)
 
 Static luxury electric automotive digital showroom homepage built with **HTML5**, **Tailwind CSS**, **Vanilla JavaScript**, **GSAP + ScrollTrigger**, and **Lenis Smooth Scroll**.
 
@@ -7,7 +7,7 @@ Static luxury electric automotive digital showroom homepage built with **HTML5**
 ```text
 velore/
 ├── index.html            # Stage 1 Homepage
-├── tailwind.config.js    # VELORÉ design tokens (Obsidian, Graphite, Champagne, Electric Red)
+├── tailwind.config.js    # design tokens
 ├── package.json          # Tailwind CSS build script
 ├── css/
 │   ├── input.css         # Tailwind source & custom editorial utilities
@@ -19,7 +19,7 @@ velore/
 │   ├── configurator.js   # "Make it yours" configurator: OPTIONS (paint, wheels, interior) and state
 │   └── navigation.js     # Adaptive header contrast, mobile drawer, placeholder route handling
 └── assets/
-    └── images/           # VELORÉ imagery and 3D-car renders
+    └── images/           # vehicle photos
 ```
 
 ## Build CSS (Optional — `css/styles.css` is pre-compiled)
@@ -40,7 +40,7 @@ Open `js/enquiry.js` and edit `VELORE_CONTACT_CONFIG` at the top of the file:
 const VELORE_CONTACT_CONFIG = {
   // International format digits only (no +, spaces, or dashes)
   whatsappNumber: "41440000000",
-  conciergeEmail: "concierge@velore-automobiles.example",
+  conciergeEmail: "enquiries@example.com",
 };
 ```
 
@@ -52,10 +52,13 @@ Navigation and Showroom links include `data-future-route` attributes pointing to
 
 ## Image sources
 
-- `velore-gt-*.jpg`, `velore-one-card.jpg`, `velore-x.jpg`, `velore-s.jpg`, `velore-energy.jpg`, `velore-aero.jpg`, `velore-side.jpg`: studio renders of the hero 3D car, so every section shows the same vehicle. Made with `renderStill()` in `js/car3d.js`; camera angles and how to re-render are in `tools/render-shots.js` (run in the browser console). Re-render them all when the definitive VELORÉ GT model replaces the current one.
-- `velore-cockpit.jpg`, `velore-steering-yoke.jpg`: interior images (1376×768, no camera metadata; likely AI-generated). Their cabin does not match the 3D car; replace them with interior renders of the definitive model.
-- `hero-velore-gallery.jpg`, `hero-velore-profile.jpg`, `velore-gt.jpg`, `velore-one.jpg`: earlier, likely AI-generated images of other cars. No longer used by the page.
-- The Pexels stock photos used earlier were removed: several showed real cars from other manufacturers.
+This is an **unofficial design concept**, not affiliated with or endorsed by Tesla, Inc. Tesla and the model names are trademarks of Tesla, Inc.; the footer and the enquiry form say so.
+
+- `tesla-model-s.webp`, `tesla-model-3.jpg`, `tesla-model-x.jpg`, `tesla-model-y.avif`, `tesla-roadster.jpg`: vehicle photos supplied by the site owner. Their rights belong to the original photographers or publishers; confirm you may use them before publishing.
+- `velore-cockpit.jpg`: generic interior image (likely AI-generated), not a Tesla cabin. Replace with a real Model S interior photo when one is available.
+- `velore-*.jpg` (except the cockpit): renders of the 3D concept car, used in the intro, performance, showcase, innovation and final sections so no photo repeats.
+- `tesla-model-s-cutout.webp`: no longer used.
+- `tesla-car-1.webp`: not a Tesla (a Pininfarina Battista); not used.
 
 ## Hero 3D car
 

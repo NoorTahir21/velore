@@ -1,9 +1,9 @@
 /**
- * VELORÉ — Pre-Book Enquiry & Specification Drawer Module
+ * Enquiry & Specification Drawer Module
  *
  * CONFIGURATION:
  * Replace the placeholder concierge email and WhatsApp number below
- * with your production VELORÉ private client advisor details.
+ * with the site owner's real contact details.
  */
 (function () {
   "use strict";
@@ -12,69 +12,70 @@
     // Replace with international format digits only (no +, spaces, or dashes)
     whatsappNumber: "41440000000",
     // Replace with your concierge email inbox
-    conciergeEmail: "concierge@velore-automobiles.example",
+    conciergeEmail: "enquiries@example.com",
   };
 
-  // Fictional concept specifications (not real production data)
+  // Published figures (WLTP range where given). Indicative only: check tesla.com for current specifications.
+  // Keys stay gt/one/x/s because the page's data-inspect-model attributes use them.
   const VELORE_MODELS = {
     gt: {
-      name: "VELORÉ GT",
-      category: "Electric Grand Tourer",
-      image: "./assets/images/velore-gt-card.jpg",
+      name: "Model S Plaid",
+      category: "Performance Sedan",
+      image: "./assets/images/tesla-model-s.webp",
       description:
-        "The flagship grand tourer: 850 hp from three silent motors, 0–100 km/h in 2.4 seconds and an estimated 650 km between charges.",
+        "The quickest Model S: three motors, 1,020 hp and 0–100 km/h in 2.1 seconds, with room for five.",
       specs: [
         ["Powertrain", "Tri-Motor AWD"],
-        ["Maximum Power", "850 hp"],
-        ["0–100 km/h", "2.4 seconds"],
-        ["Estimated Range", "650 km"],
-        ["Peak Torque", "1,100 Nm"],
-        ["Top Speed", "325 km/h (limited)"],
+        ["Maximum Power", "1,020 hp"],
+        ["0–100 km/h", "2.1 seconds"],
+        ["Range (WLTP)", "Up to 600 km"],
+        ["Top Speed", "322 km/h (Track Package)"],
+        ["Seating", "5 adults"],
       ],
     },
     one: {
-      name: "VELORÉ ONE",
-      category: "Electric Hypercar",
-      image: "./assets/images/velore-one-card.jpg",
+      name: "Model 3",
+      category: "Sedan",
+      image: "./assets/images/tesla-model-3.jpg",
       description:
-        "An exposed forged-carbon hypercar with four independent motors and active ground-effect aerodynamics, built in strictly limited numbers.",
+        "The redesigned Model 3: a sharper nose, a quieter cabin with ambient lighting, and the longest range in the line-up.",
       specs: [
-        ["Powertrain", "Quad-Motor Torque-Vectoring AWD"],
-        ["Maximum Power", "1,400 hp"],
-        ["0–100 km/h", "1.9 seconds"],
-        ["Drag Coefficient", "0.21 Cd (Active Aero)"],
-        ["Dry Mass", "1,640 kg"],
-        ["Allocation", "Strictly Limited Commission"],
+        ["Powertrain", "Dual-Motor AWD (Long Range)"],
+        ["0–100 km/h", "4.4 seconds"],
+        ["Range (WLTP)", "Up to 629 km"],
+        ["Top Speed", "201 km/h"],
+        ["Peak Supercharging", "250 kW"],
+        ["Seating", "5 adults"],
       ],
     },
     x: {
-      name: "VELORÉ X",
-      category: "Electric Concept",
-      image: "./assets/images/velore-x.jpg",
+      name: "Model X",
+      category: "Performance SUV",
+      image: "./assets/images/tesla-model-x.jpg",
       description:
-        "A design study on the GT platform: a blacked-out body, forged bronze wheels, and the next generation of VELORÉ battery architecture.",
+        "A full-size SUV with Falcon Wing doors that rise straight up, seating for up to seven and Plaid performance.",
       specs: [
-        ["Status", "Design Concept"],
-        ["Powertrain", "Quad-Motor AWD (Study)"],
-        ["Target Power", "1,600 hp"],
-        ["Battery", "Next-Gen Structural Pack"],
-        ["Seats", "2"],
-        ["Availability", "Not for sale"],
+        ["Powertrain", "Tri-Motor AWD (Plaid)"],
+        ["Maximum Power", "1,020 hp"],
+        ["0–100 km/h", "2.6 seconds"],
+        ["Range (WLTP)", "Up to 543 km"],
+        ["Towing", "Up to 2,250 kg"],
+        ["Seating", "Up to 7"],
       ],
     },
     s: {
-      name: "VELORÉ S",
-      category: "Electric Sports Coupé",
-      image: "./assets/images/velore-s.jpg",
+      name: "Model Y",
+      category: "Compact SUV",
+      image: "./assets/images/tesla-model-y.avif",
       description:
-        "A compact two-seat coupé with doors that rise to the sky and a chassis tuned for the driver first.",
+        "The compact SUV for everyday life: a high seating position, a large boot and a front trunk, and long range.",
       specs: [
-        ["Powertrain", "Dual-Motor AWD"],
-        ["Maximum Power", "680 hp"],
-        ["0–100 km/h", "2.8 seconds"],
-        ["Estimated Range", "560 km"],
-        ["Architecture", "900V Structural Pack"],
-        ["Fast Charging", "10–80% in 15 minutes"],
+        ["Powertrain", "Dual-Motor AWD (Long Range)"],
+        ["0–100 km/h", "5.0 seconds"],
+        ["Range (WLTP)", "Up to 533 km"],
+        ["Top Speed", "217 km/h"],
+        ["Cargo", "Up to 2,138 litres"],
+        ["Seating", "5 adults"],
       ],
     },
   };
@@ -134,7 +135,7 @@
     const prebookBtn = document.getElementById("spec-prebook-btn");
     if (!drawer || !panel || !backdrop) return;
 
-    let currentModelName = "VELORÉ GT";
+    let currentModelName = "Model S Plaid";
 
     function openSpec(modelKey) {
       const model = VELORE_MODELS[modelKey] || VELORE_MODELS.gt;
@@ -260,7 +261,7 @@
 
     document.querySelectorAll("[data-open-enquiry]").forEach((trigger) => {
       trigger.addEventListener("click", () => {
-        const model = trigger.getAttribute("data-open-enquiry") || "VELORÉ GT";
+        const model = trigger.getAttribute("data-open-enquiry") || "Model S Plaid";
         openModal(model);
       });
     });
@@ -324,7 +325,7 @@
       if (!valid) return;
 
       const formattedBody = [
-        `VELORÉ Private Client Pre-Book Enquiry`,
+        `Enquiry via unofficial Tesla design concept site`,
         `Model: ${vehicle}`,
         `Name: ${fullName}`,
         `Email: ${email}`,
@@ -334,7 +335,7 @@
 
       let dispatchUrl = "";
       if (activeChannel === "email") {
-        const subject = encodeURIComponent(`VELORÉ Pre-Book Enquiry — ${vehicle}`);
+        const subject = encodeURIComponent(`Enquiry — ${vehicle}`);
         const body = encodeURIComponent(formattedBody);
         dispatchUrl = `mailto:${VELORE_CONTACT_CONFIG.conciergeEmail}?subject=${subject}&body=${body}`;
       } else {

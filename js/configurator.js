@@ -1,5 +1,5 @@
 /**
- * VELORÉ — Configurator section (#configurator).
+ * Configurator section (#configurator).
  *
  * The picture is a live still of the hero's 3D car: js/car3d.js renderStill(view, overrides) repaints
  * the model's own materials, renders one frame and hands back a JPEG of the car in a dark studio. So paint, wheel finish and leather
@@ -33,7 +33,7 @@
       { id: "cognac", name: "Cognac Interior", swatch: "#7a4423", mats: { "Interior 3 Carmine": { color: 0x6a3519, roughness: 0.55 } } },
     ],
   };
-  const VEHICLE = "VELORÉ GT";
+  const VEHICLE = "Concept GT";
   const state = { paint: "burgundy", wheels: "sport", interior: "cognac", tab: "paint" };
 
   const find = (group, id) => OPTIONS[group].find((o) => o.id === id);
@@ -191,7 +191,7 @@
       failed = true;
       stage.classList.remove("is-busy", "is-empty");
       stage.classList.add("is-fallback");
-      imgs[front].src = "./assets/images/velore-gt-featured.jpg";
+      imgs[front].src = "./assets/images/velore-gt-profile.jpg";
       imgs[front].alt = `${VEHICLE} in a dark studio`;
       imgs[front].style.opacity = 1;
       imgs[front].style.visibility = "visible";

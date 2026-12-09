@@ -17,7 +17,8 @@ import { Reflector } from "three/addons/objects/Reflector.js";
 import { RGBELoader } from "three/addons/loaders/RGBELoader.js";
 
 const MODEL_URL = "./assets/models/carconcept/CarConcept.gltf";
-const GROUND_Y = 0.108; // tyre contact height in model units
+const GROUND_Y = 0; // tyre contact height in model units (lowest point of the treads)
+const FRAME_Y = 0.108; // reference height the hero framing was tuned to; kept so the composition does not move
 const CAR_LEN = 4.36;
 const CAR_MID_Z = 0.24;
 // Door hinge (model units): front of the door, just under the window line. The rear lifts and swings out.
@@ -149,7 +150,7 @@ async function init() {
     const visW = CAR_LEN / span;
     const visH = visW / aspect;
     const dist = visH / (2 * tan);
-    const lookY = GROUND_Y + (0.5 - groundFromBottom) * visH;
+    const lookY = FRAME_Y + (0.5 - groundFromBottom) * visH;
 
     // Push-in toward the cabin, then a slow drift once cam passes 1.
     const p = THREE.MathUtils.clamp(state.cam, 0, 1);
@@ -249,7 +250,7 @@ async function init() {
   // Only called while the configurator is on screen, i.e. long after the pinned hero has scrolled away.
   // Long lens for the exterior: a far camera and narrow field avoid the wide-angle "toy" distortion.
   const STILLS = {
-    exterior: { pos: [9.1, 2.0, 10.75], look: [0, 0.55, 0.5], door: 0, fov: 11.5 }, // front three-quarter
+    exterior: { pos: [9.1, 2.0, 10.75], look: [0, 0.5, 0.5], door: 0, fov: 12.5 }, // front three-quarter
     interior: { pos: [2.4, 1.15, -0.6], look: [0, 0.65, 0.4], door: 1, fov: 36 },  // seats, from behind the open door
   };
   const STILL_W = 2400; // 1.5x the displayed size, downscaled by the browser for clean edges
@@ -309,7 +310,7 @@ async function init() {
     new THREE.CircleGeometry(8.5, 96),
     new THREE.MeshBasicMaterial({
       toneMapped: false,
-      map: gradientTexture(512, 512, true, [[0, "#303036"], [0.3, "#222227"], [0.6, "#151518"], [0.85, "#101012"], [1, FLOOR_FAR]]),
+      map: gradientTexture(512, 512, true, [[0, "#3c3c43"], [0.3, "#2a2a30"], [0.6, "#18181c"], [0.85, "#101012"], [1, FLOOR_FAR]]),
     })
   );
   stageFloor.rotation.x = -Math.PI / 2;
@@ -357,8 +358,9 @@ async function init() {
         camera.lookAt(...shot.look);
         camera.updateProjectionMatrix();
         stage.visible = true;
-        shadowFloor.material.opacity = 0.55; // on the dark floor the shadow needs more weight to ground the car
-        contact.material.opacity = 0.95;
+        shadowFloor.material.opacity = 0.7; // on the dark floor the shadow needs more weight to ground the car
+        contact.material.opacity = 1;
+        mirror.material.uniforms.strength.value = 0.2; // satin floor: a faint reflection, not a mirror
         renderer.render(scene, camera);
         const blob = await new Promise((r) => canvas.toBlob(r, "image/jpeg", 0.92));
         return URL.createObjectURL(blob);
@@ -366,6 +368,7 @@ async function init() {
         stage.visible = false;
         shadowFloor.material.opacity = 0.32;
         contact.material.opacity = 0.75;
+        mirror.material.uniforms.strength.value = 0.38;
         saved.reverse().forEach(([m, k, v, ...rest]) => {
           if (m === "env") {
             scene.environment = k;
